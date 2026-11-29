@@ -390,7 +390,7 @@
    used until saved details arrive (or if they can't be loaded). */
 (function(){
   const API_D = "https://lclhuipcfik44obvabjzuvyhye0yootd.lambda-url.us-east-1.on.aws";
-  const DEF = {"v":1,"wedding":{"date":"2027-03-24","time":"09:40"},"place":"Phoenix, Arizona","venueNote":"Venue details to follow","showVenueNote":true,"couple":{"groomHon":"చి.","groom":"Sandeep Naga Varma Indukuri","brideHon":"చి.ల.సౌ.","bride":"Akhila Mandhala"},"lede":"With the blessings of our elders, our families joyfully invite you and your family to the wedding of","joyTe":"మీ రాక మాకు ఆనందం","joyEn":"Your presence is our joy","ages":{"adults":"Age 13 and above","kids":"Age 1 to 12"},"venues":[{"id":"home","name":"Home","address":"18002 N 40th Pl, Phoenix, Arizona"},{"id":"dallas","name":"Dallas","address":"7500 Bishop Rd, Plano, Texas"},{"id":"corpus","name":"Corpus","address":"TAMUCC, Corpus Christi, Texas"}],"events":{"haldi":{"name":"Haldi","te":"హల్దీ","date":"2027-03-21","dateText":"","time":"","timeText":"Time to be shared","desc":"Turmeric, laughter and blessings to begin the week.","venue":"home"},"pellikuthuru":{"name":"Pellikuthuru & Pellikoduku","te":"పెళ్లికూతురు · పెళ్లికొడుకు","date":"2027-03-22","dateText":"","time":"","timeText":"Time to be shared","desc":"The bride and groom are dressed and blessed by their families.","venue":"home"},"mehandi":{"name":"Mehandi","te":"మెహందీ","date":"2027-03-23","dateText":"","time":"","timeText":"Time to be shared","desc":"Henna, music and an evening together.","venue":"corpus"},"upanayanam":{"name":"Upanayanam","te":"ఉపనయనం","date":"2027-03-24","dateText":"","time":"","timeText":"Early morning","desc":"The sacred thread ceremony, in the early hours before the wedding.","venue":"dallas"},"wedding":{"name":"Wedding","te":"కళ్యాణం","date":"","dateText":"","time":"","timeText":"","desc":"Wedding rituals begin about three hours before the muhurtham, followed by talambralu and blessings.","venue":"dallas"},"vratham":{"name":"Satyanarayana Vratham","te":"సత్యనారాయణ వ్రతం","date":"","dateText":"After the wedding","time":"","timeText":"Date to be shared","desc":"A prayer of thanks as the couple begins their life together.","venue":"corpus"}}};
+  const DEF = {"v":1,"wedding":{"date":"2027-03-24","time":"09:40"},"place":"Phoenix, Arizona","venueNote":"Venue details to follow","showVenueNote":true,"couple":{"groomHon":"చి.","groom":"Sandeep Naga Varma Indukuri","brideHon":"చి.ల.సౌ.","bride":"Akhila Mandhala"},"lede":"With the blessings of our elders, our families joyfully invite you and your family to the wedding of","joyTe":"మీ రాక మాకు ఆనందం","joyEn":"Your presence is our joy","ages":{"adults":"Age 13 and above","kids":"Age 1 to 12"},"venues":[{"id":"home","name":"Home","address":"18002 N 40th Pl, Phoenix, Arizona"},{"id":"dallas","name":"Dallas","address":"7500 Bishop Rd, Plano, Texas"},{"id":"corpus","name":"Corpus","address":"TAMUCC, Corpus Christi, Texas"}],"events":{"haldi":{"name":"Haldi","te":"హల్దీ","date":"2027-03-21","dateText":"","time":"","timeText":"Time to be shared","desc":"Turmeric, laughter and blessings to begin the week.","venue":"home","live":"","photos":"auto"},"pellikuthuru":{"name":"Pellikuthuru & Pellikoduku","te":"పెళ్లికూతురు · పెళ్లికొడుకు","date":"2027-03-22","dateText":"","time":"","timeText":"Time to be shared","desc":"The bride and groom are dressed and blessed by their families.","venue":"home","live":"","photos":"auto"},"mehandi":{"name":"Mehandi","te":"మెహందీ","date":"2027-03-23","dateText":"","time":"","timeText":"Time to be shared","desc":"Henna, music and an evening together.","venue":"corpus","live":"","photos":"auto"},"upanayanam":{"name":"Upanayanam","te":"ఉపనయనం","date":"2027-03-24","dateText":"","time":"","timeText":"Early morning","desc":"The sacred thread ceremony, in the early hours before the wedding.","venue":"dallas","live":"","photos":"auto"},"wedding":{"name":"Wedding","te":"కళ్యాణం","date":"","dateText":"","time":"","timeText":"","desc":"Wedding rituals begin about three hours before the muhurtham, followed by talambralu and blessings.","venue":"dallas","live":"","photos":"auto"},"vratham":{"name":"Satyanarayana Vratham","te":"సత్యనారాయణ వ్రతం","date":"","dateText":"After the wedding","time":"","timeText":"Date to be shared","desc":"A prayer of thanks as the couple begins their life together.","venue":"corpus","live":"","photos":"auto"}}};
   const ORDER = ["haldi","pellikuthuru","mehandi","upanayanam","wedding","vratham"];
   const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const WDAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -427,10 +427,16 @@
       window.WD_LABELS[e] = EV[e].name;
     });
     window.WD_EV = EV; window.EV_PLACES = places;
+    /* events in the order they happen: by date and start time; no-time events first on their day; undated events last */
+    window.WD_ORDER = ORDER.map((e, i) => ({e, i, k: EV[e].start ? "0" + EV[e].start : "1"})).sort((x, y) => x.k < y.k ? -1 : x.k > y.k ? 1 : x.i - y.i).map(x => x.e);
   }
   const $q = (s, r) => (r || document).querySelector(s), setT = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
   function apply(D){
-    const EV = window.WD_EV, dated = ORDER.map(e => EV[e].date).filter(Boolean);
+    const EV = window.WD_EV, dated = ORDER.map(e => EV[e].date).filter(Boolean), SO = window.WD_ORDER;
+    const tl = document.getElementById("timeline");
+    if (tl) SO.forEach(e => { const el = tl.querySelector('.ev[data-ev="' + e + '"]'); if (el) tl.appendChild(el); });
+    const chips = document.getElementById("evChips");
+    if (chips) SO.forEach(e => { const i = chips.querySelector('input[value="' + e + '"]'); if (i && i.closest("label")) chips.appendChild(i.closest("label")); });
     document.querySelectorAll(".timeline .ev[data-ev]").forEach(el => { const x = EV[el.dataset.ev]; if (!x) return;
       setT($q(".when", el), x.when);
       const h = $q("h3", el); if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.nodeValue = x.name;
@@ -457,7 +463,7 @@
       setT($q(".mc-venue", card), D.venueNote); $q(".mc-venue", card).hidden = !showNote; $q(".mc-sep", card).hidden = !showNote || !D.place;
       const ch = document.getElementById("mcCelH"), cr = celRange(dated);
       if (ch){ ch.textContent = cr ? "Celebrations · " : "Celebrations"; if (cr){ const s = document.createElement("span"); s.textContent = cr; ch.appendChild(s); } }
-      setT(document.getElementById("mcCelL"), ORDER.map(e => EV[e].name).join(" · "));
+      setT(document.getElementById("mcCelL"), SO.map(e => EV[e].name).join(" · "));
       setT($q(".mc-joy", card), D.joyTe); setT($q(".mc-joy-en", card), D.joyEn);
     }
     setT($q("#adultsBox .hint"), D.ages.adults); setT($q("#kidsBox .hint"), D.ages.kids);
@@ -793,7 +799,7 @@ document.getElementById("cal").href = "https://calendar.google.com/calendar/rend
     $("kids").value = r && r.attending ? r.kids : "";
     $("attYes").checked = !r || r.attending; $("attNo").checked = !!r && !r.attending;
     const box = $("evChips"); box.innerHTML = "";
-    invite.events.forEach(e => { const l = document.createElement("label"); l.className = "chip";
+    (window.WD_ORDER || invite.events).filter(e => invite.events.includes(e)).forEach(e => { const l = document.createElement("label"); l.className = "chip";
       const inp = document.createElement("input"); inp.type = "checkbox"; inp.id = "ev-" + e; inp.value = e;
       inp.checked = r && r.attending ? r.events.includes(e) : true;
       const sp = document.createElement("span"); sp.textContent = LABELS[e]; l.append(inp, sp); box.appendChild(l); });
@@ -845,7 +851,7 @@ document.getElementById("cal").href = "https://calendar.google.com/calendar/rend
       names.replaceChildren(kids[3], kids[4], kids[2], kids[0], kids[1]);
       card.querySelector(".mc-couple").classList.add("mc-bride-first");
     }
-    const evs = ORDER.filter(e => (inv.events || []).includes(e));
+    const evs = (window.WD_ORDER || ORDER).filter(e => (inv.events || []).includes(e));
     if (!evs.length) return;
     const days = evs.map(e => window.WD_EV[e].date).filter(Boolean);
     const h = document.getElementById("mcCelH"), when = document.createElement("span");
@@ -1304,7 +1310,7 @@ html.gl-open,html.gl-open body{overflow:hidden}
     ["ev-live", "ev-ph"].forEach(c => { const d = document.createElement("div"); d.className = c; d.hidden = true; rv.appendChild(d); });
   });
   function layout(){
-    const vis = evs.filter(e => !e.hidden);
+    const vis = [...tl.querySelectorAll(".ev[data-ev]")].filter(e => !e.hidden);
     vis.forEach((e, i) => { e.classList.toggle("L", i % 2 === 0); e.classList.toggle("R", i % 2 === 1); const w = e.querySelector(".when"); if (w) w.dataset.n = ROM[i] || ""; });
     sub.textContent = (WORD[vis.length - 1] || vis.length) + (vis.length === 1 ? " gathering" : " gatherings") + ", two families, one very full heart.";
   }
@@ -1312,6 +1318,7 @@ html.gl-open,html.gl-open body{overflow:hidden}
   new MutationObserver(layout).observe(tl, {attributes: true, subtree: true, attributeFilter: ["hidden"]});
 
   window.WD_READY.then(function(){
+    layout();
     const P = window.EV_PLACES || {};
     evs.forEach(ev => { const p = P[ev.dataset.ev]; if (!p) return; const rv = ev.querySelector(".rv");
       const q = encodeURIComponent(p.address || p.name);
@@ -1328,7 +1335,7 @@ html.gl-open,html.gl-open body{overflow:hidden}
     let dev = ""; try { dev = localStorage.getItem("as_device") || ""; } catch(e){}
     if (!/^[A-Za-z0-9_-]{16,40}$/.test(dev)){ const a = new Uint8Array(12); crypto.getRandomValues(a); dev = [...a].map(b => b.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem("as_device", dev); } catch(e){} }
     const EV = window.WD_EV, F = window.WD_FMT;
-    const ORDER = ["haldi","pellikuthuru","mehandi","upanayanam","wedding","vratham"];
+    const ORDER = window.WD_ORDER || ["haldi","pellikuthuru","mehandi","upanayanam","wedding","vratham"];
     let S = null, cur = null, items = [], gal = null, lbIdx = -1, timer = 0;
     const get = q => fetch(API_M + "/photos?" + new URLSearchParams({g, d: dev, ...q})).then(r => r.json());
     const post = (p, b) => fetch(API_M + p, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({g, d: dev, ...b})}).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Something went wrong. Please try again."); return j; });
