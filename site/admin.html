@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F2A1C">
+<title>Wedding Admin · Sandeep &amp; Akhila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#F6F2E8; --card:#FFFDF8; --line:#E4DCC8; --line-2:#EFE8D8;
+    --forest:#1F2A1C; --forest-2:#2B3A27; --ink:#23261C; --muted:#6D6B5B; --gold:#B8904A; --gold-soft:#E9D7AE;
+    --ok:#2E6B45; --ok-bg:#E3EFE5; --no:#9A3B24; --no-bg:#F6E4DD; --wait:#8A6A1F; --wait-bg:#F5EBD2; --info:#2F5A7A; --info-bg:#E2ECF3;
+    --bar:#3C7A52;
+    --display:"Marcellus",Georgia,serif; --ui:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5}
+  [hidden]{display:none!important}
+  button,input,select,textarea{font:inherit;color:inherit}
+  a{color:var(--forest)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+  .num{font-variant-numeric:tabular-nums}
+
+  .bar-top{background:var(--forest);color:#F8F3E8;padding-top:env(safe-area-inset-top,0px)}
+  .bar-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-family:var(--display);font-weight:400;font-size:22px}
+  .brand span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .who{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gold-soft)}
+  .who select{background:transparent;color:#fff;border:1px solid rgba(233,215,174,.45);border-radius:6px;padding:6px 8px}
+  .who select option{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:8px 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:14px;text-decoration:none;color:var(--ink)}
+  .btn:hover{border-color:var(--gold)}
+  .btn.primary{background:var(--forest);border-color:var(--forest);color:#fff}
+  .btn.primary:hover{background:var(--forest-2)}
+  .btn.danger{color:var(--no);border-color:#E5C3B8}
+  .btn.small{padding:5px 10px;font-size:13px}
+  .btn.link{border:0;background:transparent;padding:4px 6px;color:var(--muted)}
+  .btn.link:hover{color:var(--forest)}
+  .bar-top .btn{background:transparent;color:#F8F3E8;border-color:rgba(233,215,174,.45)}
+  .bar-top .btn.gold{background:var(--gold-soft);color:var(--forest);border-color:var(--gold-soft)}
+
+  nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  nav.tabs .wrap::-webkit-scrollbar{display:none}
+  nav.tabs a{flex:none;padding:12px 12px 10px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+  nav.tabs a[aria-current="page"]{color:var(--forest);border-bottom-color:var(--gold)}
+  nav.tabs a:hover{color:var(--forest)}
+
+  main{padding-block:22px 72px}
+  section.tab{display:flex;flex-direction:column;gap:18px}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h2{font-family:var(--display);font-weight:400;font-size:26px;margin:0;color:var(--forest)}
+  h3{font-family:var(--display);font-weight:400;font-size:20px;margin:0;color:var(--forest)}
+  .sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .grid{display:grid;gap:12px}
+  .g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+  .stat .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-family:var(--display);font-size:30px;line-height:1.1;color:var(--forest);font-variant-numeric:tabular-nums;margin-top:4px}
+  .stat .d{font-size:13px;color:var(--muted);margin-top:2px}
+  .meter{height:7px;border-radius:4px;background:var(--line-2);margin-top:9px;overflow:hidden;display:flex}
+  .meter i{display:block;height:100%;background:var(--bar)}
+  .meter i.paid{background:var(--forest)}
+  .meter i.over{background:var(--no)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:0}
+  .panel-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px 12px}
+  .panel-b{padding:0 18px 16px}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line-2);vertical-align:top}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:#FBF8F0;white-space:nowrap}
+  td.n,th.n{text-align:right;white-space:nowrap}
+  tr.click{cursor:pointer} tr.click:hover td{background:#FBF8F0}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .strong{font-weight:600;color:var(--forest)}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;background:#EDEBE4;color:#5F5D52}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.no{background:var(--no-bg);color:var(--no)} .pill.wait{background:var(--wait-bg);color:var(--wait)} .pill.info{background:var(--info-bg);color:var(--info)}
+  .list-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line-2)}
+  .list-row:first-child{border-top:0}
+  .list-row .l{min-width:0}
+  .over{color:var(--no)} .late{color:var(--no);font-weight:600}
+  .alert{background:var(--no-bg);color:#6E2A17;border-radius:8px;padding:10px 14px;font-size:14px}
+  .note-box{background:#FBF6EA;border:1px solid var(--line-2);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--ink)}
+  .inline-num{width:120px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;text-align:right}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}
+  .filters input[type=search],.filters select{border:1px solid var(--line);border-radius:6px;background:#fff;padding:7px 10px;min-width:0}
+  .filters input[type=search]{flex:1 1 200px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .card-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .card-h b{font-weight:600;color:var(--forest)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+  .checks{display:flex;flex-direction:column;gap:4px}
+  .checks label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+  .checks input{margin-top:3px;accent-color:var(--forest);width:16px;height:16px;flex:none}
+  .checks label.done span{color:var(--muted);text-decoration:line-through}
+  .empty{padding:26px 18px;text-align:center;color:var(--muted)}
+  .stamp{font-size:12px;color:var(--muted)}
+  select.inline{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;font-size:13px}
+
+  /* login */
+  .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+  .login .box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 26px}
+  .login h1{font-family:var(--display);font-weight:400;font-size:28px;margin:0;color:var(--forest)}
+  .login .te{font-family:var(--display);color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin:0 0 6px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-top:14px;min-width:0}
+  .field label{font-size:13px;font-weight:500;color:var(--muted)}
+  .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:#fff;font-size:15px;min-width:0;width:100%}
+  .field textarea{min-height:70px;resize:vertical}
+  .login .btn{width:100%;justify-content:center;margin-top:18px;padding:11px}
+  .msg{margin:10px 0 0;font-size:14px;color:var(--no)}
+
+  /* invitation details */
+  .inv-body{padding:0 18px 16px}
+  .inv-body .fgrid .field:first-child,.inv-body .fgrid .field:nth-child(2){margin-top:0}
+  .inv-when{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--line-2);font-size:14px;color:var(--forest);font-weight:500}
+  .inv-when.bad{color:var(--no)}
+  .inv-check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink) !important;cursor:pointer}
+  .inv-check input{width:16px !important;height:16px;accent-color:var(--forest)}
+  .inv-venue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 14px;padding:12px 0;border-top:1px solid var(--line-2)}
+  .inv-venue:first-child{border-top:0;padding-top:0}
+  .inv-venue .field{margin-top:0}
+  .inv-vx{grid-column:1 / -1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .inv-vx .small.muted{flex:1 1 auto}
+  .inv-ev.main{border-color:var(--forest)}
+  .inv-ev .field{margin-top:10px}
+  .inv-bar{position:sticky;bottom:12px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:0 10px 30px rgba(22,27,18,.12)}
+  .inv-bar.dirty{border-color:var(--gold);background:#FFF8E6}
+  .inv-btns{display:flex;gap:8px}
+  @media (max-width:720px){ .inv-venue{grid-template-columns:1fr} .inv-venue .field + .field{margin-top:10px} .inv-evs{grid-template-columns:1fr} }
+  /* photos & devices */
+  .pa-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .pa-tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;cursor:pointer;text-align:left;color:var(--ink)}
+  .pa-tab b{font-weight:600;margin-left:6px}.pa-tab small{display:block;font-size:11px;color:var(--muted)}
+  .pa-tab.on{background:var(--forest);color:#fff;border-color:var(--forest)}.pa-tab.on small{color:#cfd8c4}
+  .pa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:0 18px 18px}
+  .pa-it{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;font-size:13px}
+  .pa-it .im{position:relative;aspect-ratio:1;background:var(--line-2)}.pa-it .im a{position:absolute;inset:0}.pa-it img{width:100%;height:100%;object-fit:cover;display:block}
+  .pa-it .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+  .pa-it input{position:absolute;left:8px;top:8px;width:20px;height:20px;accent-color:var(--forest)}
+  .pa-it .vd{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 6px;border-radius:4px;pointer-events:none}
+  .pa-it .m{padding:7px 9px;display:flex;flex-direction:column;gap:1px}.pa-it .m span{color:var(--muted);font-size:12px}
+  .pa-it.sel{outline:3px solid var(--forest);outline-offset:-3px}
+  .pa-del{background:var(--no);border-color:var(--no)}.pa-del:hover{background:#7e2f1c}
+  .devbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer;font-variant-numeric:tabular-nums}
+  .devbtn.warn{background:var(--wait-bg);border-color:#e3c98c;color:var(--wait)}.devbtn.full{background:var(--no-bg);border-color:#e0b3a5;color:var(--no)}
+  .devrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line-2)}.devrow:first-child{border-top:0}
+  .btn.sure{background:var(--no);border-color:var(--no);color:#fff}
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(22,27,18,.45);display:flex;align-items:flex-start;justify-content:center;padding:5vh 16px;z-index:20;overflow-y:auto}
+  .modal{width:100%;max-width:640px;background:var(--card);border-radius:12px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+  .modal h3{margin-bottom:4px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .fgrid .full{grid-column:1 / -1}
+  .sect{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-2)}
+  .pay{display:grid;grid-template-columns:130px 105px 92px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line-2);font-size:14px}
+  .pay:first-child{border-top:0}
+  .pay input{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;min-width:0;width:100%}
+  .foot{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .atts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .att{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;font-size:13px;max-width:100%;cursor:pointer;overflow:hidden}
+  .att:hover{border-color:var(--gold)}
+  .att.img{width:96px;height:96px;padding:0;justify-content:center;background:var(--line-2)}
+  .att.img img{width:100%;height:100%;object-fit:cover;display:block}
+  .att.doc{padding:7px 10px;max-width:260px}
+  .att.doc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .att .ic{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;color:#fff;background:#A34A36;border-radius:4px;padding:3px 5px}
+  .att .ic.pic{background:var(--forest)}
+  .atts.sm .att.img{width:56px;height:56px}
+  .drop{border:1.5px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:14px;background:#FDFBF6}
+  .drop.over{border-color:var(--gold);background:#FBF6EA}
+  .drop label{color:var(--forest);font-weight:600;cursor:pointer;text-decoration:underline}
+  .up-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .up{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;font-size:14px;background:#fff}
+  .up .th{width:44px;height:44px;border-radius:6px;background:var(--line-2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .up .th img{width:100%;height:100%;object-fit:cover}
+  .up .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .up .bar{height:4px;border-radius:2px;background:var(--line-2);margin-top:4px;overflow:hidden}
+  .up .bar i{display:block;height:100%;background:var(--gold);width:0}
+  .up .err{color:var(--no);font-size:12px}
+  .foot .grp{display:flex;gap:8px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--forest);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+  .saving{font-size:12px;color:var(--gold-soft)}
+
+  @media (max-width:980px){ .g4{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:760px){
+    .g3,.g2{grid-template-columns:1fr} .fgrid{grid-template-columns:1fr}
+    .pay{grid-template-columns:1fr 1fr 1fr} .pay .pn{grid-column:1 / -1}
+    th,td{padding:9px 10px}
+    .hide-sm{display:none}
+  }
+  @media (max-width:480px){ .g4{grid-template-columns:1fr 1fr} .stat .v{font-size:24px} }
+  /* guest list */
+  .gl{display:flex;flex-direction:column;gap:18px}
+  .gl-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .gl-meter{height:6px;border-radius:3px;background:var(--line-2);margin-top:8px;overflow:hidden}
+  .gl-meter i{display:block;height:100%;background:var(--gold)}
+  .gl h3 + .sub{margin-top:2px}
+  .gl .ev-table td:first-child{font-weight:500}
+  .gl .ev-table tr.main td{background:#FBF6EA}
+  .gl .ev-table .big{font-weight:600;color:var(--forest)}
+  .gl .count{padding:0 18px 10px;margin:0;font-size:13px;color:var(--muted)}
+  .gl .g-name{font-weight:600;color:var(--forest)}
+  .gl .g-meta{font-size:13px;color:var(--muted)}
+  .gl .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .gl .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--line-2);color:var(--ink);white-space:nowrap}
+  .gl .tag.off{background:transparent;border:1px dashed var(--line);color:var(--muted);text-decoration:line-through}
+  .gl .pill{padding:3px 10px}
+  .gl .pill.notsent{background:#EDEBE4;color:#5F5D52;border:1px dashed #C9C3B2}
+  .gl .sentline{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+  .gl .bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 18px 12px;padding:8px 12px;border-radius:8px;background:#F1F3EA;border:1px solid #D9DFC9;font-size:14px}
+  .gl .bulk b{margin-right:4px}
+  .gl td.c-sel,.gl th.c-sel{width:34px;padding-right:0}
+  .gl td.c-sel input,.gl th.c-sel input{width:16px;height:16px;accent-color:var(--forest)}
+  .gl .arch-panel td{color:var(--muted)}
+  .gl .arch-panel .g-name{color:var(--ink)}
+  .gl .note{font-size:13px;color:var(--ink);max-width:34ch;white-space:pre-wrap}
+  .gl .note.mine{color:var(--muted);font-style:italic}
+  .gl .linkcell{display:flex;gap:6px;flex-wrap:wrap}
+  .gl .empty b{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--forest);margin-bottom:6px}
+  .gl .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .gl .chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;background:#fff;color:var(--ink);font-weight:400}
+  .gl .chips input{accent-color:var(--forest);width:auto}
+  .gl .chips label:has(input:checked){background:var(--forest);color:#fff;border-color:var(--forest)}
+  .gl .sect h4{margin:0;font-family:var(--display);font-weight:400;font-size:18px;color:var(--forest)}
+  .gl .sect .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .gl .modes{border:0;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .gl .modes label{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+  .gl .modes label:has(input:checked){border-color:var(--forest);background:#F4F6EF}
+  .gl .modes input{grid-row:span 2;margin-top:3px;accent-color:var(--forest)}
+  .gl .modes span{font-size:13px;color:var(--muted)}
+  .gl-drop{display:block;margin-top:16px;border:2px dashed var(--line);border-radius:10px;padding:26px 16px;text-align:center;color:var(--muted);cursor:pointer}
+  .gl-drop.over{border-color:var(--gold);background:#FBF6EA}
+  .gl-drop b{color:var(--forest)}
+  .gl .diff{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .gl .diff div{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+  .gl .diff b{display:block;font-family:var(--display);font-size:26px;font-weight:400;color:var(--forest)}
+  .gl .diff span{font-size:12px;color:var(--muted)}
+  .gl .changes{margin-top:14px;max-height:260px;overflow:auto;border:1px solid var(--line-2);border-radius:8px}
+  .gl .changes div{padding:7px 12px;border-top:1px solid var(--line-2);font-size:14px}
+  .gl .changes div:first-child{border-top:0}
+  .gl .changes em{font-style:normal;font-size:12px;font-weight:600;margin-right:8px}
+  .gl .warn{margin-top:12px;background:var(--wait-bg);color:#5E4712;border-radius:8px;padding:10px 12px;font-size:13px}
+  .gl .warn ul{margin:4px 0 0;padding-left:18px}
+  @media (max-width:900px){ .gl-stats{grid-template-columns:repeat(2,1fr)} .gl-stats .stat:first-child{grid-column:1 / -1} }
+  @media (max-width:760px){
+    .gl table.guests thead{display:none}
+    .gl table.guests tr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;padding:12px 14px;border-top:1px solid var(--line-2)}
+    .gl table.guests td{border:0;padding:0}
+    .gl table.guests td.c-sel{grid-column:1;grid-row:1;width:auto;padding-top:2px}
+    .gl table.guests td.c-name{grid-column:1 / 3;grid-row:1}
+    .gl table.guests td.c-sel + td.c-name{grid-column:2}
+    .gl table.guests td.c-status{grid-column:3;grid-row:1;text-align:right}
+    .gl table.guests td.c-events,.gl table.guests td.c-coming,.gl table.guests td.c-note,.gl table.guests td.c-link{grid-column:1 / -1}
+    .gl .diff{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div class="login" id="loginView" hidden>
+  <div class="box">
+    <p class="te">Sandeep &amp; Akhila</p>
+    <h1>Wedding admin</h1>
+    <p class="sub" id="loginIntro">Sign in with your own password. The page knows whether it's Sandeep or Akhila from the password.</p>
+    <form id="loginForm" novalidate>
+      <div class="field" id="codeField" hidden><label for="setupCode">One-time setup code</label><input id="setupCode" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX"></div>
+      <div class="field"><label for="pw" id="pwLabel">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <div class="field" id="pw2Field" hidden><label for="pw2">Type the password again</label><input id="pw2" type="password" autocomplete="new-password"></div>
+      <button class="btn primary" id="loginBtn" type="submit">Sign in</button>
+      <p class="msg" id="loginMsg" hidden></p>
+    </form>
+  </div>
+</div>
+
+<div id="appView" hidden>
+  <header class="bar-top">
+    <div class="wrap">
+      <div class="brand"><span>Sandeep &amp; Akhila · 24 March 2027</span><b>Wedding admin</b></div>
+      <div class="actions">
+        <span class="saving" id="saving" hidden>Saving…</span>
+        <span class="who">Signed in as <b id="meName" style="color:#fff;font-weight:600"></b></span>
+        <button class="btn" id="pwBtn" type="button">Passwords</button>
+        <a class="btn gold" href="#guests">Guest list</a>
+        <button class="btn" id="xlsxBtn" type="button">Download Excel</button>
+        <button class="btn" id="refreshBtn" type="button">Refresh</button>
+        <button class="btn" id="outBtn" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+  <main class="wrap" id="main"></main>
+</div>
+
+<div class="overlay" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* Starting data taken from "Sandeep's Wedding Plan — Phoenix, March 2027" (Sep 23, 2026). Seeded once, the first time the admin page opens. */
+const SEED = {
+  settings: [{id: "main", data: {weddingBudget: 30000, rate: 84, personal: {Sandeep: 10000, Akhila: 10000},
+    assumptions: "About 150 guests at the wedding and 40–60 at the smaller events. Attire, jewellery and flights are in Sandeep's and Akhila's own budgets.",
+    hostChecklist: [
+      {t: "Gatherings of 40–60 people for the Haldi, Pellikuthuru/Pellikoduku, Mehendi and Vratham", done: false},
+      {t: "A small homam or lamp lighting for the Vratham", done: false},
+      {t: "Heavy Indian cooking in the kitchen", done: false},
+      {t: "Parking for guests during the events", done: false},
+      {t: "Confirm the two homes' combined total stays near the $9,000 lodging budget", done: true}],
+    venueQuestions: [
+      "Is Mar 24, 2027 available, with access from 3:00 AM?",
+      "Is a homam with fire allowed in the hall?",
+      "What is the capacity for about 150 seated guests, and is there a dining area?",
+      "Can we bring our own caterer? Is the food required to be vegetarian?",
+      "What is the rental fee or suggested donation, and what does it include (tables, chairs, mandap, sound)?",
+      "Must we use the temple's priest, or can we bring our own?"],
+    inquirySubject: "Wedding inquiry – Hindu wedding, ~150 guests",
+    inquiryEmail: "Hello,\n\nWe are planning a traditional Telugu Hindu wedding for about 150 guests and are interested in your venue. Could you please help with the following?\n\n1. Early morning access: Our ceremonies begin very early. We would need access to the venue from about 3:00 AM, with the main ceremony (muhurtham) at 9:40 AM and lunch to follow. The event would end around 1:00–2:00 PM. Is this possible, and is there an extra charge for early access?\n2. Decoration and setup: When can our decorators get into the venue to set up the mandap and decor? Would the evening before the wedding be possible? What time do we need to finish teardown?\n3. Small homam (sacred fire): Part of our ceremony is a small, contained sacred fire (homam) in a metal fire pit, lasting about 2–3 hours. Is this allowed indoors or in an outdoor area? Are there any fire safety rules, permits or smoke detector arrangements we should know about?\n4. Outside vendors: Can we bring our own vendors, specifically an Indian caterer, decorator, priest, photographer/videographer and makeup artist? Are there any fees, insurance or licensing requirements for outside vendors?\n5. Pricing: Could you please share your package details and pricing for both weekdays and weekends, including what is included (tables, chairs, linens, sound system, staff, cleaning), any service charges or taxes, the deposit amount and your cancellation policy?\n6. Vegetarian food: Our menu may be fully vegetarian. Is that fine with your kitchen or catering rules?\n\nWe would also love to schedule a visit. Please let us know what times work for you.\n\nThank you,\nSandeep"}}],
+
+  categories: [
+    ["c-stay", "wedding", "Stay", 9000, "Two rental homes for about 20 people, Mar 13–28"],
+    ["c-venue", "wedding", "Venue + mandap/decor", 4700, "Temple or community hall, mandap, flowers, venue access from about 3:00 AM (may carry an early-access fee) and homam setup for the Upanayanam"],
+    ["c-catering", "wedding", "Catering", 4100, "About 150 plates at $22–25, plus a coffee and tiffin station for family and guests from about 6:30 AM"],
+    ["c-photo", "wedding", "Photography + video", 4500, "Continuous Sun–Wed package plus the Vratham, starting about 3:30 AM on the wedding day, with a highlight video"],
+    ["c-prewed", "wedding", "Pre-wedding events", 2500, "Haldi, Pellikuthuru, Pellikoduku and Mehendi at the rental homes: food $1,200, decor $800, mehendi artist $500"],
+    ["c-priest", "wedding", "Priest + puja samagri", 1600, "One priest for all rituals, Upanayanam items (sacred thread, homam materials, dhoti/uttariyam)"],
+    ["c-transport", "wedding", "Transportation", 1200, "One or two 12–15 passenger van rentals for two weeks"],
+    ["c-makeup", "wedding", "Makeup + hair", 700, "Bride and groom on the wedding day, plus a lighter look for one other event"],
+    ["c-vratham", "wedding", "Satyanarayana Vratham", 500, "Puja setup, prasadam and lunch for family at the rental home"],
+    ["c-contingency", "wedding", "Contingency", 1200, "Overruns, tips and last-minute items"],
+    ["c-s-attire", "Sandeep", "Attire", 0, ""], ["c-s-jewellery", "Sandeep", "Jewellery", 0, ""], ["c-s-flights", "Sandeep", "Flights", 0, ""],
+    ["c-a-attire", "Akhila", "Attire", 0, ""], ["c-a-jewellery", "Akhila", "Jewellery", 0, ""], ["c-a-flights", "Akhila", "Flights", 0, ""]
+  ].map(([id, scope, name, budget, desc], i) => ({id, data: {scope, name, budget, desc, order: i}})),
+
+  expenses: [
+    {id: "e-home-cardinals", data: {scope: "wedding", cat: "c-stay", name: "Cardinals Stadium home (11bds, 3 bath)", vendor: "Airbnb", event: "", amount: 4033.12, currency: "USD", status: "Booked", due: "2027-02-28", cancelBy: "2027-03-08", notes: "Mar 13–28, 2027. Confirmed by host. Free cancellation before Mar 8, 2027.", payments: [], order: 0}},
+    {id: "e-home-glendale", data: {scope: "wedding", cat: "c-stay", name: "Glendale home", vendor: "Airbnb", event: "", amount: 3124.55, currency: "USD", status: "Booked", due: "2027-03-04", cancelBy: "2027-03-12", notes: "Mar 13–28, 2027. Confirmed by host. Free cancellation before Mar 12, 2027.", payments: [], order: 1}},
+    {id: "e-prewed-food", data: {scope: "wedding", cat: "c-prewed", name: "Pre-wedding food", vendor: "", event: "", amount: 1200, currency: "USD", status: "Estimate", due: "", cancelBy: "", notes: "Haldi, Pellikuthuru, Pellikoduku and Mehendi at the rental homes", payments: [], order: 2}},
+    {id: "e-prewed-decor", data: {scope: "wedding", cat: "c-prewed", name: "Pre-wedding decor", vendor: "", event: "", amount: 800, currency: "USD", status: "Estimate", due: "", cancelBy: "", notes: "Yellow and marigold decor for the Haldi", payments: [], order: 3}},
+    {id: "e-mehendi-artist", data: {scope: "wedding", cat: "c-prewed", name: "Mehendi artist", vendor: "", event: "Mehendi", amount: 500, currency: "USD", status: "Estimate", due: "", cancelBy: "", notes: "Bride's design plus guests, evening of Mar 23", payments: [], order: 4}}
+  ],
+
+  events: [
+    ["Fri–Sat, Mar 19–20", "Family arrives and settles in", "Rental homes", "~20"],
+    ["Sun, Mar 21", "Haldi", "Rental homes", "40–60"],
+    ["Mon, Mar 22", "Pellikuthuru and Pellikoduku ceremonies", "Rental homes", "40–60"],
+    ["Tue, Mar 23", "Mehendi (evening)", "Rental homes", "40–60"],
+    ["Wed, Mar 24", "Upanayanam (morning), then Wedding", "Wedding venue", "~150"],
+    ["Thu or Fri, Mar 25–26", "Satyanarayana Vratham", "Rental homes", "~20–40"],
+    ["Through about Apr 2", "Family time and day trips (Sedona, Grand Canyon), then departures", "—", "~20"]
+  ].map(([date, name, where, guests], i) => ({id: "ev-" + (i + 1), data: {date, name, where, guests, notes: "", order: i}})),
+
+  timeline: [
+    ["3:00–3:40 AM", "Groom's family and priest arrive at the venue; homam setup"],
+    ["3:40–6:40 AM", "Upanayanam: Yagnopaveetham dharana and Brahmopadesam (2–3 hours; if it takes 2 hours, it ends early and the buffer goes to the family)"],
+    ["6:40–9:40 AM", "Wedding rituals: Snatakam, Kasi Yatra, Ganapathi puja, Kanyadanam, leading to the muhurtham"],
+    ["8:30–9:15 AM", "Guests arrive; coffee and tiffin station open"],
+    ["9:40 AM", "Muhurtham: Jeelakarra-Bellam"],
+    ["9:40–11:30 AM", "Mangalya dharana, Talambralu and remaining rituals"],
+    ["11:30 AM onward", "Lunch for all guests"]
+  ].map(([time, text], i) => ({id: "tl-" + (i + 1), data: {time, text, order: i}})),
+
+  vendors: [
+    ["Priest", "c-priest", ["Available Mar 21–26 for the Pellikuthuru/Pellikoduku, Upanayanam, wedding and Vratham", "Package rate agreed", "9:40 AM muhurtham on Mar 24 confirmed, with a 3:40 AM Upanayanam start"]],
+    ["Venue", "c-venue", ["Access from about 3:00 AM", "Homam/fire allowed", "Outside caterer allowed", "Weekday rate"]],
+    ["Rental homes", "c-stay", ["Event gatherings and cooking allowed", "Dates Mar 19 – Apr 2", "Parking for guests"]],
+    ["Photographer", "c-photo", ["Has shot South Indian weddings", "Upanayanam and Brahmopadesam in the contract", "About 3:30 AM start on Mar 24", "Continuous 4-day rate"]],
+    ["Caterer", "c-catering", ["South Indian menu", "Tasting scheduled", "Breakfast plus lunch on the wedding day", "Pricing for the smaller events"]],
+    ["Mehendi artist", "c-prewed", ["Bride's design plus guest count", "Evening of Mar 23"]],
+    ["Makeup and hair", "c-makeup", ["Bride's start around 3:00–4:00 AM", "Groom's early look plus a touch-up before the wedding"]],
+    ["Vans", "c-transport", ["12–15 passenger", "Two weeks", "Pickup near Phoenix Sky Harbor Airport"]]
+  ].map(([role, cat, checks], i) => ({id: "v-" + (i + 1), data: {role, cat, name: "", contact: "", status: "Not contacted", quote: "", notes: "", checklist: checks.map(t => ({t, done: false})), order: i}})),
+
+  stays: [
+    {id: "s-1", data: {name: "11bds 3bath! Cardinals Stadium & Spring Training", status: "Booked", area: "Phoenix (west)", sleeps: "16+", rooms: "5 bd / 13 beds / 3 bath", total: 4033.12, rating: "4.78 (18 reviews)", highlights: "Largest home; could house most of the family alone; stairs", paymentDue: "2027-02-28", cancelBy: "2027-03-08", dates: "Mar 13–28, 2027", order: 0}},
+    {id: "s-2", data: {name: "Glendale", status: "Booked", area: "Glendale", sleeps: "10", rooms: "4 bd / 6 beds / 1.5 bath", total: 3124.55, rating: "4.89 (37 reviews), Guest favorite", highlights: "Cheapest; Superhost; only 1.5 baths", paymentDue: "2027-03-04", cancelBy: "2027-03-12", dates: "Mar 13–28, 2027", order: 1}},
+    {id: "s-3", data: {name: "The Calm Stay", status: "Shortlisted", area: "Phoenix", sleeps: "10", rooms: "3 bd / 3 beds / 2 bath", total: 3114, rating: "4.96 (49 reviews), Guest favorite", highlights: "Top rated; only 3 beds, so tight for 10", paymentDue: "", cancelBy: "", dates: "Priced for 15 nights", order: 2}},
+    {id: "s-4", data: {name: "4BR Avondale Home w/ 2 King Beds", status: "Shortlisted", area: "Avondale", sleeps: "10", rooms: "4 bd / 5 beds / 3 bath", total: 3245, rating: "No reviews yet", highlights: "3 full baths; patio; new listing", paymentDue: "", cancelBy: "", dates: "Priced for 15 nights", order: 3}},
+    {id: "s-5", data: {name: "Beautifully remodeled 4 BR w/ 8-person hot tub", status: "Shortlisted", area: "Avondale", sleeps: "11", rooms: "4 bd / 6 beds / 2 bath", total: 3292, rating: "4.96", highlights: "Private hot tub; ungated pool/hot tub", paymentDue: "", cancelBy: "", dates: "Priced for 15 nights", order: 4}},
+    {id: "s-6", data: {name: "Best place to relax!", status: "Shortlisted", area: "Phoenix", sleeps: "10", rooms: "3 bd / 3 beds / 2 bath", total: 3393, rating: "4.88", highlights: "Private pool; only 3 beds", paymentDue: "", cancelBy: "", dates: "Priced for 15 nights", order: 5}},
+    {id: "s-7", data: {name: "Beautiful spacious home by Cardinal Stadium", status: "Shortlisted", area: "Phoenix (west)", sleeps: "10", rooms: "4 bd / 5 beds / 2 bath", total: 3534, rating: "4.85", highlights: "In-unit washer/dryer; no carbon monoxide alarm reported", paymentDue: "", cancelBy: "", dates: "Priced for 15 nights", order: 6}}
+  ],
+
+  venues: [
+    {id: "vn-svk", data: {kind: "Temple", rank: "1", name: "Sri Venkata Krishna Kshetra (SVK Temple)", location: "615 S Beck Ave, Tempe (15–20 min from the rental homes)", why: "South Indian, Udupi-style temple; has hosted traditional South Indian weddings; experienced priests", watch: "Weekday hours start at 7:00 AM, so a 3:00 AM start needs approval", contact: "(480) 785-5217 · svktempleaz@gmail.com", price: "", capacity: "", status: "Not contacted", notes: "", order: 0}},
+    {id: "vn-mahaganapati", data: {kind: "Temple", rank: "2", name: "Maha Ganapati Temple of Arizona", location: "Maricopa (about 45 min from Chandler)", why: "Largest Agama-built temple in Arizona; 7,600 sq ft Maha Mandapa, 200 parking spaces, Anna Lakshmi dining hall", watch: "Long drive; the dining hall books weeks ahead", contact: "+1 520-568-9881", price: "", capacity: "", status: "Not contacted", notes: "", order: 1}},
+    {id: "vn-hindutemple", data: {kind: "Temple", rank: "3", name: "Hindu Temple of Arizona", location: "Scottsdale", why: "Offers weddings, mandap rental and Satyanarayana Katha", watch: "Farther from the East Valley rental homes", contact: "Call for details", price: "", capacity: "", status: "Not contacted", notes: "", order: 2}},
+    {id: "vn-aviano", data: {kind: "Temple", rank: "Backup", name: "Aviano Community Center", location: "Phoenix", why: "Used by Indian families for sangeets; community centers usually allow outside caterers", watch: "Confirm homam and early-access rules", contact: "Call for details", price: "", capacity: "", status: "Not contacted", notes: "", order: 3}},
+    {id: "vn-laprincesa", data: {kind: "Hall", rank: "1", name: "La Princesa", location: "Phoenix, Glendale, Peoria (9830 N Metro Pkwy W)", why: "Names Hindu weddings on its cultural weddings page; no vendor restrictions; closest to the Glendale rentals", watch: "Food and service fees usually extra. Walk-in hours Mon–Thu, 2:00–7:00 PM", contact: "", price: "2,900 reception, 1,500 ceremony (typical spend ~7,500)", capacity: "300+", status: "Not contacted", notes: "", order: 4}},
+    {id: "vn-soho63", data: {kind: "Hall", rank: "2", name: "SoHo63", location: "Downtown Chandler (~40 min from rentals)", why: "Weddings page shows South Asian couples; use your own vendors", watch: "", contact: "celebrate@soho63.com", price: "4,300 reception, 500 ceremony", capacity: "151–200", status: "Not contacted", notes: "", order: 5}},
+    {id: "vn-whitediamond", data: {kind: "Hall", rank: "3", name: "White Diamond Reception Hall", location: "North Phoenix, 9841 N Black Canyon Hwy (~20 min)", why: "Likely: staff speak Punjabi", watch: "No Indian wedding photos found; catering unclear (in-house)", contact: "", price: "4,500", capacity: "Up to 350", status: "Not contacted", notes: "", order: 6}},
+    {id: "vn-encore", data: {kind: "Hall", rank: "4", name: "The Encore Room at Arizona Broadway Theatre", location: "Peoria", why: "", watch: "No evidence of Indian weddings; catering unclear (all-inclusive)", contact: "", price: "2,500", capacity: "151–200", status: "Not contacted", notes: "", order: 7}},
+    {id: "vn-arrowhead", data: {kind: "Hall", rank: "5", name: "The Clubs at Arrowhead", location: "Glendale, 19888 N 73rd Ave", why: "", watch: "No evidence of Indian weddings; outside caterer probably not allowed (golf club)", contact: "", price: "5,000", capacity: "201–250", status: "Not contacted", notes: "", order: 8}}
+  ],
+
+  tasks: [
+    ["Mid-Oct 2026", "2026-10-15", "Book both rental homes (Mar 19 – Apr 2)"],
+    ["Mid-Oct 2026", "2026-10-15", "Confirm the muhurtham and book the priest for all events"],
+    ["Oct 2026", "2026-10-31", "Visit 2–3 venues and sign the one that allows an early start and a homam"],
+    ["Oct 2026", "2026-10-31", "Send the venue inquiry to La Princesa, SoHo63 and White Diamond"],
+    ["Oct 2026", "2026-10-31", "Visit La Princesa during walk-in hours (Mon–Thu, 2:00–7:00 PM)"],
+    ["Oct–Nov 2026", "2026-11-30", "Book the photographer"],
+    ["Nov 2026", "2026-11-30", "Get 2–3 catering quotes and schedule a tasting"],
+    ["Dec 2026", "2026-12-31", "Book the mehendi artist, makeup and vans"],
+    ["Jan 2027", "2027-01-31", "Send invitations and finalize the guest count"],
+    ["Jan 2027", "2027-01-31", "Confirm the final wedding guest count (the biggest cost driver)"],
+    ["Feb 2027", "2027-02-28", "Buy puja samagri, finalize decor, confirm every vendor"],
+    ["Mar 2027", "2027-03-20", "Final walkthroughs and payments"],
+    ["", "", "Plan the parents' outfits for Brahmopadesam and Matru Bhojanam so they aren't rushed before the wedding"],
+    ["", "", "Confirm family customs such as head tonsure, and arrange a barber if needed"]
+  ].map(([when, due, text], i) => ({id: "t-" + (i + 1), data: {text, when, due, done: i === 0, notes: i === 0 ? "Both homes reserved Sep 24, 2026 for Mar 13–28, 2027 and confirmed by the hosts" : "", order: i}}))
+};
+
+</script>
+<script>
+const API = "https://lclhuipcfik44obvabjzuvyhye0yootd.lambda-url.us-east-1.on.aws";
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} }
+};
+let token = store.get("gl_token"), who = "", accounts = {};
+const OTHER = u => u === "Sandeep" ? "Akhila" : "Sandeep";
+const P = {settings: [], categories: [], expenses: [], events: [], timeline: [], vendors: [], stays: [], venues: [], tasks: [], updates: []};
+let guestStats = null;
+
+const TABS = [["overview","Overview"],["updates","Updates"],["wedding","Wedding budget"],["sandeep","Sandeep's budget"],["akhila","Akhila's budget"],["schedule","Schedule"],["vendors","Vendors"],["stay","Stay"],["venues","Venues"],["tasks","Tasks"],["guests","Guests"],["photos","Photos"],["invite","Invitation"]];
+const SCOPE = {wedding: "wedding", sandeep: "Sandeep", akhila: "Akhila"};
+const FUNCTIONS = ["Haldi","Pellikuthuru & Pellikoduku","Mehendi","Upanayanam","Wedding","Satyanarayana Vratham","Family stay"];
+const STATUSES = ["Estimate","Quoted","Booked","Paid"];
+const VENDOR_STATUS = ["Not contacted","Contacted","Quote received","Booked","Not a fit"];
+const VENUE_STATUS = ["Not contacted","Emailed","Replied","Visited","Booked","Not a fit"];
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (n, d = 0) => (n < 0 ? "−$" : "$") + Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const money2 = n => money(n, Math.abs(n % 1) > 0.004 ? 2 : 0);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const rate = () => +(settings().rate) || 84;
+const toUSD = (amt, cur) => cur === "INR" ? (+amt || 0) / rate() : (+amt || 0);
+const fmtAmt = (amt, cur) => cur === "INR" ? `${inr(amt)} <span class="muted">· ${money(toUSD(amt, cur))}</span>` : money2(+amt || 0);
+const today = () => new Date().toISOString().slice(0, 10);
+const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}) : "";
+const shortDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString(undefined, {month: "short", day: "numeric"}) : "";
+const daysTo = d => Math.round((new Date(d + "T12:00:00") - new Date(today() + "T12:00:00")) / 864e5);
+const stamp = it => it && it.at ? `Last changed by ${esc(it.by || "someone")} · ${new Date(it.at * 1000).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}` : "";
+const newId = p => p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const byOrder = (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0);
+const settingsItem = () => P.settings.find(s => s.id === "main");
+const settings = () => (settingsItem() || {data: {}}).data;
+function toast(m){ const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); }
+
+/* ---------------- API ---------------- */
+let pending = 0;
+function busy(d){ pending += d; $("saving").hidden = pending <= 0; }
+async function api(path, body){
+  const headers = {"content-type": "application/json"}; if (token) headers.authorization = "Bearer " + token;
+  const res = await fetch(API + path, {method: body ? "POST" : "GET", headers, body: body ? JSON.stringify(body) : undefined});
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && !["/admin/login", "/admin/password", "/admin/users/set"].includes(path)){ signOut("Please sign in again."); throw new Error("auth"); }
+  if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+  return data;
+}
+async function save(col, id, data, quiet){
+  const list = P[col]; let it = list.find(x => x.id === id);
+  const prev = it ? JSON.parse(JSON.stringify(it)) : null;
+  if (it) it.data = data; else { it = {id, data}; list.push(it); }
+  it.at = Math.floor(Date.now() / 1000); it.by = who;
+  render();
+  busy(1);
+  try { const r = await api("/admin/plan/save", {collection: col, id, data, by: who}); Object.assign(it, {at: r.saved.at, by: r.saved.by}); if (!quiet) toast("Saved"); }
+  catch(e){ if (e.message !== "auth"){ toast(e.message); if (prev) Object.assign(it, prev); else list.splice(list.indexOf(it), 1); render(); } }
+  finally { busy(-1); }
+}
+async function remove(col, id, label){
+  const list = P[col], i = list.findIndex(x => x.id === id); if (i < 0) return;
+  const [gone] = list.splice(i, 1); render(); busy(1);
+  try { await api("/admin/plan/delete", {collection: col, id}); toast("Deleted " + (label || "")); }
+  catch(e){ if (e.message !== "auth"){ list.splice(i, 0, gone); render(); toast(e.message); } }
+  finally { busy(-1); }
+}
+async function loadPlan(){
+  const r = await api("/admin/plan");
+  Object.keys(P).forEach(k => P[k] = (r.plan[k] || []));
+  if (!P.settings.length){
+    const items = [];
+    Object.keys(SEED).forEach(col => SEED[col].forEach(x => items.push({collection: col, id: x.id, data: x.data})));
+    for (let i = 0; i < items.length; i += 150) await api("/admin/plan/batch", {items: items.slice(i, i + 150), by: who});
+    const r2 = await api("/admin/plan"); Object.keys(P).forEach(k => P[k] = (r2.plan[k] || []));
+    toast("Your wedding plan is set up from the plan document");
+  }
+}
+/* ---------------- sign in ---------------- */
+async function loadMe(){ const r = await api("/admin/me"); who = r.user; accounts = r.users || {}; $("meName").textContent = who; }
+async function boot(){
+  if (token){ try { await loadMe(); await Promise.all([loadPlan(), loadGuests()]); showApp(); return; } catch(e){ if (e.message === "auth") return; } }
+  showLogin();
+}
+let setupMode = false;
+async function showLogin(msg){
+  $("appView").hidden = true; $("loginView").hidden = false; $("pw").focus();
+  if (msg){ $("loginMsg").textContent = msg; $("loginMsg").hidden = false; }
+  try { const s = await api("/admin/status"); setupMode = !s.configured; } catch(e){ setupMode = false; }
+  $("codeField").hidden = !setupMode; $("pw2Field").hidden = !setupMode;
+  $("pwLabel").textContent = setupMode ? "New password (8 or more characters)" : "Password";
+  $("pw").autocomplete = setupMode ? "new-password" : "current-password";
+  $("loginBtn").textContent = setupMode ? "Save password" : "Sign in";
+  if (setupMode){ $("loginIntro").textContent = "Enter the one-time setup code, then choose Sandeep's password. Akhila's can be added from Passwords after you sign in."; $("setupCode").focus(); }
+}
+function showApp(){ $("loginView").hidden = true; $("appView").hidden = false; renderTabs(); render(); }
+function signOut(msg){ token = null; store.set("gl_token", null); showLogin(msg); }
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginMsg").hidden = true; $("loginBtn").disabled = true;
+  try {
+    let r;
+    if (setupMode){
+      if ($("pw").value.length < 8) throw new Error("Use at least 8 characters for the password.");
+      if ($("pw").value !== $("pw2").value) throw new Error("The two passwords don't match.");
+      r = await api("/admin/setup", {code: $("setupCode").value, password: $("pw").value}); setupMode = false;
+    } else r = await api("/admin/login", {password: $("pw").value});
+    token = r.token; store.set("gl_token", token); $("pw").value = ""; $("pw2").value = "";
+    await loadMe(); await Promise.all([loadPlan(), loadGuests()]); showApp(); toast("Welcome, " + who);
+  } catch(err){ if (err.message !== "auth"){ $("loginMsg").textContent = err.message; $("loginMsg").hidden = false; } }
+  finally { $("loginBtn").disabled = false; }
+});
+$("outBtn").addEventListener("click", () => signOut());
+$("refreshBtn").addEventListener("click", async () => { try { await Promise.all([loadPlan(), loadGuests()]); render(); toast("Up to date"); } catch(e){ if (e.message !== "auth") toast(e.message); } });
+
+/* ---------------- tabs ---------------- */
+const curTab = () => { const h = location.hash.slice(1); return TABS.some(t => t[0] === h) ? h : "overview"; };
+function renderTabs(){ $("tabs").innerHTML = TABS.map(([k, l]) => `<a href="#${k}" ${k === curTab() ? 'aria-current="page"' : ""}>${l}</a>`).join(""); }
+addEventListener("hashchange", () => { renderTabs(); render(); scrollTo({top: 0}); });
+
+/* ---------------- budget maths ---------------- */
+const budgetOf = scope => scope === "wedding" ? (+settings().weddingBudget || 0) : (+((settings().personal || {})[scope]) || 0);
+const catsOf = scope => P.categories.filter(c => c.data.scope === scope).sort(byOrder);
+const expOf = scope => P.expenses.filter(x => x.data.scope === scope).sort(byOrder);
+const expUSD = x => toUSD(x.data.amount, x.data.currency);
+const paidUSD = x => (x.data.payments || []).reduce((s, p) => s + toUSD(p.amount, x.data.currency), 0);
+function totals(scope){
+  const ex = expOf(scope), planned = ex.reduce((s, x) => s + expUSD(x), 0), paid = ex.reduce((s, x) => s + paidUSD(x), 0);
+  const committed = ex.filter(x => x.data.status !== "Estimate").reduce((s, x) => s + expUSD(x), 0);
+  const budget = budgetOf(scope);
+  return {budget, planned, paid, committed, left: budget - planned, catBudgets: catsOf(scope).reduce((s, c) => s + (+c.data.budget || 0), 0)};
+}
+function catTotals(c){
+  const ex = P.expenses.filter(x => x.data.cat === c.id);
+  return {planned: ex.reduce((s, x) => s + expUSD(x), 0), paid: ex.reduce((s, x) => s + paidUSD(x), 0), n: ex.length};
+}
+function meter(budget, planned, paid){
+  if (!budget) return `<div class="meter"><i style="width:${planned > 0 ? 100 : 0}%"></i></div>`;
+  const p = Math.min(100, paid / budget * 100), pl = Math.min(100 - p, Math.max(0, (planned - paid) / budget * 100));
+  return `<div class="meter" title="Dark: paid · Green: planned"><i class="paid" style="width:${p}%"></i><i class="${planned > budget ? "over" : ""}" style="width:${pl}%"></i></div>`;
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  if ($("appView").hidden) return;
+  const t = curTab(), m = $("main");
+  const fn = {overview: renderOverview, wedding: () => renderBudget("wedding"), sandeep: () => renderBudget("Sandeep"), akhila: () => renderBudget("Akhila"),
+    schedule: renderSchedule, vendors: renderVendors, stay: renderStay, venues: renderVenues, tasks: renderTasks, guests: renderGuests, updates: renderUpdates, invite: renderInvite, photos: renderPhotos}[t];
+  const keep = document.activeElement && document.activeElement.id; const sel = keep && document.activeElement.selectionStart;
+  m.innerHTML = `<section class="tab" id="tab-${t}">${fn()}</section>`;
+  paintFiles(m); hydrateFiles();
+  if (t === "invite") invPreview();
+  if (keep && $(keep)){ $(keep).focus(); try { if (sel != null) $(keep).setSelectionRange(sel, sel); } catch(e){} }
+}
+
+/* ---------- Invitation details (shown on the invite page; saved as settings/invite) ---------- */
+const INV_DEF = {"v": 1, "wedding": {"date": "2027-03-24", "time": "09:40"}, "place": "Phoenix, Arizona", "venueNote": "Venue details to follow", "showVenueNote": true, "couple": {"groomHon": "చి.", "groom": "Sandeep Naga Varma Indukuri", "brideHon": "చి.ల.సౌ.", "bride": "Akhila Mandhala"}, "lede": "With the blessings of our elders, our families joyfully invite you and your family to the wedding of", "joyTe": "మీ రాక మాకు ఆనందం", "joyEn": "Your presence is our joy", "ages": {"adults": "Age 13 and above", "kids": "Age 1 to 12"}, "venues": [{"id": "home", "name": "Home", "address": "18002 N 40th Pl, Phoenix, Arizona"}, {"id": "dallas", "name": "Dallas", "address": "7500 Bishop Rd, Plano, Texas"}, {"id": "corpus", "name": "Corpus", "address": "TAMUCC, Corpus Christi, Texas"}], "events": {"haldi": {"name": "Haldi", "te": "హల్దీ", "date": "2027-03-21", "dateText": "", "time": "", "timeText": "Time to be shared", "desc": "Turmeric, laughter and blessings to begin the week.", "venue": "home", "live": "", "photos": "auto"}, "pellikuthuru": {"name": "Pellikuthuru & Pellikoduku", "te": "పెళ్లికూతురు · పెళ్లికొడుకు", "date": "2027-03-22", "dateText": "", "time": "", "timeText": "Time to be shared", "desc": "The bride and groom are dressed and blessed by their families.", "venue": "home", "live": "", "photos": "auto"}, "mehandi": {"name": "Mehandi", "te": "మెహందీ", "date": "2027-03-23", "dateText": "", "time": "", "timeText": "Time to be shared", "desc": "Henna, music and an evening together.", "venue": "corpus", "live": "", "photos": "auto"}, "upanayanam": {"name": "Upanayanam", "te": "ఉపనయనం", "date": "2027-03-24", "dateText": "", "time": "", "timeText": "Early morning", "desc": "The sacred thread ceremony, in the early hours before the wedding.", "venue": "dallas", "live": "", "photos": "auto"}, "wedding": {"name": "Wedding", "te": "కళ్యాణం", "date": "", "dateText": "", "time": "", "timeText": "", "desc": "Wedding rituals begin about three hours before the muhurtham, followed by talambralu and blessings.", "venue": "dallas", "live": "", "photos": "auto"}, "vratham": {"name": "Satyanarayana Vratham", "te": "సత్యనారాయణ వ్రతం", "date": "", "dateText": "After the wedding", "time": "", "timeText": "Date to be shared", "desc": "A prayer of thanks as the couple begins their life together.", "venue": "corpus", "live": "", "photos": "auto"}}};
+const INV_ORDER = ["haldi","pellikuthuru","mehandi","upanayanam","wedding","vratham"];
+const INV_MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const INV_WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const invIsObj = v => v && typeof v === "object" && !Array.isArray(v);
+function invMerge(a, b){ const o = Array.isArray(a) ? a.slice() : {...a}; if (!invIsObj(b)) return o;
+  Object.keys(b).forEach(k => { o[k] = invIsObj(a[k]) && invIsObj(b[k]) ? invMerge(a[k], b[k]) : (b[k] === undefined ? a[k] : b[k]); }); return o; }
+const invItem = () => P.settings.find(s => s.id === "invite");
+const invData = () => JSON.parse(JSON.stringify(invMerge(INV_DEF, (invItem() || {}).data || {})));
+let invDraft = null, invDirty = false;
+const invParts = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? {y: +m[1], m: +m[2] - 1, d: +m[3], wd: new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()} : null; };
+const invT12 = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); if (!m) return ""; const h = +m[1]; return ((h + 11) % 12 + 1) + ":" + m[2] + " " + (h < 12 ? "AM" : "PM"); };
+function invWhen(D){
+  const w = invParts(D.wedding.date), tm = /^(\d{1,2}):(\d{2})$/.exec(D.wedding.time || "");
+  if (!w) return {ok: false, text: "Pick the wedding date"};
+  let ist = "";
+  if (tm){ let mins = +tm[1] * 60 + +tm[2] + 750; const next = mins >= 1440; mins %= 1440; const n = new Date(Date.UTC(w.y, w.m, w.d + (next ? 1 : 0)));
+    ist = invT12(String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0")) + (next ? " on " + n.getUTCDate() + " " + INV_MON[n.getUTCMonth()] : "") + " in India (IST)"; }
+  return {ok: true, utc: Date.UTC(w.y, w.m, w.d, tm ? +tm[1] + 7 : 7, tm ? +tm[2] : 0),
+    text: `${INV_WD[w.wd]}, ${w.d} ${INV_MON[w.m]} ${w.y}` + (tm ? ` · Muhurtham ${invT12(D.wedding.time)} Phoenix · ${ist}` : ""),
+    short: `${INV_WD[w.wd].slice(0, 3)} ${w.d} ${INV_MON[w.m].slice(0, 3)} ${w.y}` + (tm ? ` · muhurtham ${invT12(D.wedding.time)}` : "")};
+}
+const invGet = (o, path) => path.split(".").reduce((x, k) => x == null ? x : x[k], o);
+function invSet(o, path, v){ const ks = path.split("."), last = ks.pop(); ks.reduce((x, k) => x[k] = x[k] ?? {}, o)[last] = v; }
+function invPreview(){
+  const box = $("invWhen"); if (box){ const w = invWhen(invDraft); box.textContent = w.text; box.classList.toggle("bad", !w.ok); }
+  const bar = $("invBar"); if (bar) bar.classList.toggle("dirty", invDirty);
+  const st = $("invState"); if (st) st.textContent = invDirty ? "You have changes that aren't saved yet." : "Everything is saved.";
+}
+function renderInvite(){
+  if (!invDraft || !invDirty) invDraft = invData();
+  const D = invDraft, it = invItem();
+  const f = (path, label, opts = {}) => { const v = invGet(D, path) ?? "", id = "inv-" + path.replace(/\./g, "-");
+    const input = opts.area ? `<textarea id="${id}" data-inv="${path}" rows="${opts.rows || 2}">${esc(v)}</textarea>`
+      : `<input id="${id}" data-inv="${path}" type="${opts.type || "text"}" value="${esc(v)}" ${opts.ph ? `placeholder="${esc(opts.ph)}"` : ""} ${opts.lang ? `lang="${opts.lang}"` : ""}>`;
+    return `<div class="field ${opts.full ? "full" : ""}"><label for="${id}">${label}</label>${input}${opts.hint ? `<span class="small muted">${opts.hint}</span>` : ""}</div>`; };
+  const venueOpts = sel => `<option value="">No venue yet</option>` + D.venues.map(v => `<option value="${esc(v.id)}" ${v.id === sel ? "selected" : ""}>${esc(v.name || "(unnamed)")}${v.address ? " · " + esc(v.address) : ""}</option>`).join("");
+  const evCard = e => { const x = D.events[e], wed = e === "wedding", p = `events.${e}`;
+    return `<div class="card inv-ev ${wed ? "main" : ""}"><div class="card-h"><b>${esc(x.name || e)}</b>${wed ? '<span class="small muted">Main event</span>' : ""}</div>
+      <div class="fgrid">
+        ${f(p + ".name", "Name")}${f(p + ".te", "Name in Telugu", {lang: "te"})}
+        ${wed ? `<div class="field full"><span class="small muted">Date and start time come from the wedding date and muhurtham above.</span></div>` : `
+        ${f(p + ".date", "Date", {type: "date", hint: "Leave empty if the date isn't fixed yet"})}${f(p + ".dateText", "Shown when there's no date", {ph: "Date to follow"})}
+        ${f(p + ".time", "Start time (Phoenix)", {type: "time", hint: "Leave empty if the time isn't fixed yet"})}${f(p + ".timeText", "Shown when there's no time", {ph: "Time to be shared"})}`}
+        ${f(p + ".desc", "Description", {area: true, full: true})}
+        <div class="field full"><label for="inv-${e}-venue">Venue</label><select id="inv-${e}-venue" data-inv="${p}.venue">${venueOpts(x.venue)}</select></div>
+        ${f(p + ".live", "YouTube live link", {full: true, ph: "https://youtube.com/live/…", hint: "Shown only to families with their link, from an hour before the start until the end of the day. Set the stream to Unlisted on YouTube."})}
+        <div class="field full"><label for="inv-${e}-photos">Photo &amp; video album</label><select id="inv-${e}-photos" data-inv="${p}.photos">${[["auto", "Automatic: opens on the event day, uploads for a week"], ["open", "Open now"], ["closed", "Closed"]].map(([v, l]) => `<option value="${v}" ${(x.photos || "auto") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      </div></div>`; };
+  return `
+  <div class="head"><div><h2>Invitation</h2><p class="sub">What guests see on the invitation page. Changes show there as soon as you save.</p></div>
+    <a class="btn" href="${SITE}" target="_blank" rel="noopener">Open the invitation</a></div>
+  <div class="panel inv-sec"><div class="panel-h"><div><h3>Wedding date</h3><p class="sub">The weekday, India time, countdowns and calendar link are worked out from these.</p></div></div>
+    <div class="inv-body"><div class="fgrid">${f("wedding.date", "Wedding date", {type: "date"})}${f("wedding.time", "Muhurtham (Phoenix time)", {type: "time"})}</div>
+    <p class="inv-when" id="invWhen"></p></div></div>
+  <div class="panel inv-sec"><div class="panel-h"><div><h3>Couple and card text</h3><p class="sub">The invitation card at the top of the page.</p></div></div>
+    <div class="inv-body"><div class="fgrid">
+      ${f("couple.groomHon", "Groom's honorific", {lang: "te"})}${f("couple.groom", "Groom's name")}
+      ${f("couple.brideHon", "Bride's honorific", {lang: "te"})}${f("couple.bride", "Bride's name")}
+      ${f("lede", "Blessing line", {area: true, full: true})}
+      ${f("place", "Place line")}${f("venueNote", "Venue note")}
+      <div class="field full"><label class="inv-check"><input type="checkbox" data-inv="showVenueNote" ${D.showVenueNote !== false ? "checked" : ""}> Show the venue note next to the place</label></div>
+      ${f("joyTe", "Closing line in Telugu", {lang: "te"})}${f("joyEn", "Closing line in English")}
+    </div></div></div>
+  <div class="panel inv-sec"><div class="panel-h"><div><h3>Venues</h3><p class="sub">Each celebration picks one of these. The map beside the timeline shows each venue once.</p></div><button class="btn" data-invact="addvenue">Add venue</button></div>
+    <div class="inv-body">${D.venues.map((v, i) => `<div class="inv-venue">
+      ${f(`venues.${i}.name`, "Name", {ph: "Home"})}${f(`venues.${i}.address`, "Address", {ph: "Street, city, state"})}
+      <div class="inv-vx"><span class="small muted">${esc(INV_ORDER.filter(e => D.events[e].venue === v.id).map(e => D.events[e].name).join(" · ") || "Not used yet")}</span>
+      ${v.address ? `<a class="btn link small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}">Check on map</a>` : ""}
+      <button class="btn link small" data-invact="delvenue|${i}">Remove</button></div></div>`).join("") || '<p class="empty">No venues yet.</p>'}</div></div>
+  <div class="inv-sec"><div class="head"><div><h3>Celebrations</h3><p class="sub">The timeline on the invitation, in this order.</p></div></div>
+    <div class="grid g2 inv-evs">${INV_ORDER.map(evCard).join("")}</div></div>
+  <div class="panel inv-sec"><div class="panel-h"><div><h3>Reply form</h3><p class="sub">The age guide under Adults and Children.</p></div></div>
+    <div class="inv-body"><div class="fgrid">${f("ages.adults", "Adults")}${f("ages.kids", "Children")}</div></div></div>
+  <div class="inv-bar" id="invBar"><div><b id="invState"></b><div class="stamp">${it ? stamp(it) : "Showing the original invitation text. Nothing has been saved here yet."}</div></div>
+    <div class="inv-btns"><button class="btn" data-invact="discard">Discard changes</button><button class="btn primary" data-invact="save">Save changes</button></div></div>`;
+}
+function invValidate(D){
+  if (!invParts(D.wedding.date)) return "Please pick the wedding date.";
+  if (!/^\d{1,2}:\d{2}$/.test(D.wedding.time || "")) return "Please enter the muhurtham time.";
+  if (!String(D.couple.groom).trim() || !String(D.couple.bride).trim()) return "Please enter both names.";
+  for (const e of INV_ORDER){ if (!String(D.events[e].name || "").trim()) return "Each celebration needs a name."; }
+  if (D.venues.some(v => !String(v.name || "").trim() && !String(v.address || "").trim())) return "Remove empty venues or fill them in.";
+  for (const e of INV_ORDER){ const u = String(D.events[e].live || "").trim(); if (u && !/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)[\w-]{11}/.test(u)) return `The live link for ${D.events[e].name} doesn't look like a YouTube video link.`; }
+  return "";
+}
+document.addEventListener("input", e => { const p = e.target.dataset && e.target.dataset.inv; if (!p || !invDraft) return;
+  invSet(invDraft, p, e.target.type === "checkbox" ? e.target.checked : e.target.value); invDirty = true; if (/^venues\./.test(p)) invVenueLabels(); invPreview(); });
+document.addEventListener("change", e => { const p = e.target.dataset && e.target.dataset.inv; if (!p || !invDraft) return;
+  invSet(invDraft, p, e.target.type === "checkbox" ? e.target.checked : e.target.value); invDirty = true;
+  if (/^venues\.\d+\.(name|address)$|\.venue$/.test(p)) invVenueLabels(); invPreview(); });
+function invVenueLabels(){
+  const D = invDraft;
+  document.querySelectorAll("select[data-inv$='.venue']").forEach(sel => [...sel.options].forEach(o => { const v = D.venues.find(x => x.id === o.value);
+    if (v) o.textContent = (v.name || "(unnamed)") + (v.address ? " · " + v.address : ""); }));
+  document.querySelectorAll(".inv-venue").forEach((row, i) => { const v = D.venues[i], u = row.querySelector(".inv-vx .small.muted"); if (!v || !u) return;
+    u.textContent = INV_ORDER.filter(e => D.events[e].venue === v.id).map(e => D.events[e].name).join(" · ") || "Not used yet"; });
+}
+document.addEventListener("click", async e => { const b = e.target.closest("[data-invact]"); if (!b) return;
+  const [act, arg] = b.dataset.invact.split("|");
+  if (act === "addvenue"){ invDraft.venues.push({id: newId("v"), name: "", address: ""}); invDirty = true; render(); const n = $("inv-venues-" + (invDraft.venues.length - 1) + "-name"); if (n) n.focus(); }
+  if (act === "delvenue"){ const v = invDraft.venues[+arg]; if (!v) return;
+    const used = INV_ORDER.filter(x => invDraft.events[x].venue === v.id); used.forEach(x => invDraft.events[x].venue = "");
+    invDraft.venues.splice(+arg, 1); invDirty = true; render();
+    toast(used.length ? `Removed. ${used.map(x => invDraft.events[x].name).join(", ")} now ${used.length === 1 ? "has" : "have"} no venue` : "Venue removed"); }
+  if (act === "discard"){ invDirty = false; invDraft = null; render(); toast("Changes discarded"); }
+  if (act === "save"){ const err = invValidate(invDraft); if (err) return toast(err);
+    const data = {...JSON.parse(JSON.stringify(invDraft)), v: 1};
+    data.venues = data.venues.map(v => ({id: v.id, name: String(v.name || "").trim(), address: String(v.address || "").trim()}));
+    invDirty = false; invDraft = null; await save("settings", "invite", data); }
+});
+
+/* ---------- Photos & videos (shared by families) ---------- */
+const PHX = {event: "wedding", albums: null, items: [], sel: new Set(), fam: "", loading: false, loadedFor: "", sure: false};
+const PH_ORDER = ["haldi","pellikuthuru","mehandi","upanayanam","wedding","vratham"];
+const phName = e => (invData().events[e] || {}).name || e;
+async function phLoad(force){
+  if (PHX.loading || (!force && PHX.loadedFor === PHX.event)) return;
+  PHX.loading = true;
+  try { const r = await api("/admin/photos?event=" + PHX.event); PHX.albums = r.albums; PHX.items = (r.items || []).slice().reverse(); PHX.loadedFor = PHX.event;
+    PHX.sel = new Set([...PHX.sel].filter(id => PHX.items.some(i => i.id === id))); }
+  catch(e){ if (e.message !== "auth") toast(e.message); }
+  finally { PHX.loading = false; if (curTab() === "photos") render(); }
+}
+function phState(a){ if (!a) return ""; const d = a.opens ? new Date((a.opens - 7 * 3600 + 3600) * 1000) : null;
+  return {open: "Uploads open" + (a.uploadsUntil ? " · until " + new Date((a.uploadsUntil - 1) * 1000 - 7 * 3600e3).toLocaleDateString(undefined, {month: "short", day: "numeric", timeZone: "UTC"}) : ""), viewing: "Viewing only", closed: "Closed", upcoming: d ? "Opens " + d.toLocaleDateString(undefined, {month: "short", day: "numeric", timeZone: "UTC"}) : "No date yet"}[a.state] || ""; }
+function renderPhotos(){
+  if (PHX.loadedFor !== PHX.event) setTimeout(() => phLoad(), 0);
+  const A = PHX.albums, D = invData();
+  const total = A ? PH_ORDER.reduce((s, e) => s + (A[e] ? A[e].count : 0), 0) : 0;
+  const lives = PH_ORDER.filter(e => String((D.events[e] || {}).live || "").trim()).length;
+  const fams = [...new Set(PHX.items.map(i => i.family))].sort();
+  const list = PHX.items.filter(i => !PHX.fam || i.family === PHX.fam);
+  const vids = PHX.items.filter(i => i.kind === "video").length;
+  const t = i => new Date(i.at * 1000 - 7 * 3600e3).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC"});
+  return `
+  <div class="head"><div><h2>Photos &amp; videos</h2><p class="sub">Everything families have shared. Albums open on each event's day; change that per event in the Invitation tab. Times are Phoenix time.</p></div><button class="btn" data-pha="refresh">Refresh</button></div>
+  <div class="grid g3"><div class="stat"><div class="k">Shared</div><div class="v">${A ? total : "…"}</div><div class="d">across all albums</div></div>
+    <div class="stat"><div class="k">${esc(phName(PHX.event))}</div><div class="v">${PHX.items.length}</div><div class="d">${PHX.items.length - vids} photos · ${vids} videos · ${fams.length} ${fams.length === 1 ? "family" : "families"}</div></div>
+    <div class="stat"><div class="k">Live streams</div><div class="v">${lives} of 6</div><div class="d">links added in the Invitation tab</div></div></div>
+  <div class="pa-tabs">${PH_ORDER.map(e => `<button class="pa-tab ${e === PHX.event ? "on" : ""}" data-pha="ev|${e}">${esc(phName(e))}<b>${A && A[e] ? A[e].count : ""}</b><small>${A ? phState(A[e]) : ""}</small></button>`).join("")}</div>
+  <div class="panel"><div class="panel-h"><div><h3>${esc(phName(PHX.event))} · ${PHX.items.length}</h3><p class="sub">${PHX.sel.size ? PHX.sel.size + " selected" : "Tick items to download or delete them."}</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="inline" data-pha-fam aria-label="Family"><option value="">All families</option>${fams.map(f => `<option ${f === PHX.fam ? "selected" : ""}>${esc(f)}</option>`).join("")}</select>
+    <button class="btn" data-pha="all" ${list.length ? "" : "disabled"}>${list.length && list.every(i => PHX.sel.has(i.id)) ? "Clear selection" : "Select all"}</button>
+    <button class="btn" data-pha="dl" ${PHX.sel.size ? "" : "disabled"}>Download selected</button>
+    <button class="btn primary pa-del" data-pha="del" ${PHX.sel.size ? "" : "disabled"}>${PHX.sure ? "Yes, delete " + PHX.sel.size + " for everyone" : "Delete" + (PHX.sel.size ? " " + PHX.sel.size : "")}</button></div></div>
+  ${PHX.loading && PHX.loadedFor !== PHX.event ? '<p class="empty">Loading…</p>' : !list.length ? `<p class="empty">Nothing shared in this album yet.</p>` : `<div class="pa-grid">${list.map(i => `<div class="pa-it ${PHX.sel.has(i.id) ? "sel" : ""}">
+      <div class="im"><a href="${esc(i.view)}" target="_blank" rel="noopener" aria-label="Open">${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy">` : `<span class="ph">${i.kind === "video" ? "Video" : "Photo"}</span>`}</a>
+      <input type="checkbox" data-phsel="${i.id}" ${PHX.sel.has(i.id) ? "checked" : ""} aria-label="Select">${i.kind === "video" ? '<span class="vd">▶ Video</span>' : ""}</div>
+      <div class="m"><b>${esc(i.family)}</b><span>${t(i)}</span></div></div>`).join("")}</div>`}</div>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-pha]"); if (!b) return;
+  const [act, arg] = b.dataset.pha.split("|");
+  if (act === "ev"){ PHX.event = arg; PHX.fam = ""; PHX.sel.clear(); PHX.sure = false; PHX.items = []; render(); phLoad(true); }
+  if (act === "refresh"){ PHX.sure = false; phLoad(true); }
+  if (act === "all"){ const list = PHX.items.filter(i => !PHX.fam || i.family === PHX.fam); const all = list.every(i => PHX.sel.has(i.id)); list.forEach(i => all ? PHX.sel.delete(i.id) : PHX.sel.add(i.id)); PHX.sure = false; render(); }
+  if (act === "dl"){ const pick = PHX.items.filter(i => PHX.sel.has(i.id)); toast("Downloading " + pick.length + (pick.length === 1 ? " file" : " files"));
+    for (const i of pick){ const a = document.createElement("a"); a.href = i.download; a.download = i.name || ""; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 700)); } }
+  if (act === "del"){ if (!PHX.sure){ PHX.sure = true; render(); return; }
+    const ids = [...PHX.sel]; PHX.sure = false; busy(1);
+    try { await api("/admin/photos/delete", {ids}); PHX.sel.clear(); toast("Deleted " + ids.length + (ids.length === 1 ? " item" : " items")); await phLoad(true); }
+    catch(x){ if (x.message !== "auth") toast(x.message); } finally { busy(-1); render(); } }
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset && e.target.dataset.phsel){ const id = e.target.dataset.phsel; e.target.checked ? PHX.sel.add(id) : PHX.sel.delete(id); PHX.sure = false; render(); }
+  if (e.target.hasAttribute && e.target.hasAttribute("data-pha-fam")){ PHX.fam = e.target.value; PHX.sure = false; render(); }
+});
+
+/* ---------- devices on each family's link (up to 9) ---------- */
+const DEV_MAX = 9;
+const devCell = g => { const n = (g.devices || []).length, cls = n >= DEV_MAX ? "full" : n >= 7 ? "warn" : "";
+  return `<td class="c-dev"><button class="devbtn ${cls}" type="button" data-devact="open|${g.token}" title="Devices that opened this family's link">${n} / ${DEV_MAX}</button>${(g.devices || []).length ? `<div class="g-meta">Last ${gDevAgo(Math.max(...g.devices.map(d => d.last)))}</div>` : ""}</td>`; };
+const gDevAgo = t => { const s = Date.now() / 1000 - t; return s < 3600 ? "within the hour" : s < 86400 ? Math.round(s / 3600) + "h ago" : new Date(t * 1000).toLocaleDateString(undefined, {month: "short", day: "numeric"}); };
+function devModal(tok){
+  const g = GUESTS.find(x => x.token === tok); if (!g) return;
+  const d = g.devices || [], when = t => new Date(t * 1000).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+  openModal(`<h3>Devices · ${esc(g.name)}</h3><p class="sub">${d.length} of ${DEV_MAX} used. A 10th device can still read the invitation but can't see photos or live streams. A private window, another browser or cleared browser data counts as a new device.</p>
+    <div class="sect">${d.length ? d.map(x => `<div class="devrow"><div><b>${esc(x.ua || "Device")}</b><div class="g-meta">First opened ${when(x.first)} · last ${when(x.last)}</div></div><button class="btn small" type="button" data-devact="rm|${tok}|${x.id}">Remove</button></div>`).join("") : '<p class="empty">This link has not been opened yet.</p>'}</div>
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:18px">${d.length ? `<button class="btn" type="button" data-devact="reset|${tok}">Reset all</button>` : "<span></span>"}<button class="btn primary" type="button" onclick="closeModal()">Done</button></div>`);
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-devact]"); if (!b) return;
+  const [act, tok, id] = b.dataset.devact.split("|");
+  if (act === "open") return devModal(tok);
+  if (act === "reset" && !b.classList.contains("sure")){ b.classList.add("sure"); b.textContent = "Yes, reset all devices"; return; }
+  b.disabled = true; busy(1);
+  try { const r = await api("/admin/devices", act === "reset" ? {token: tok, reset: true} : {token: tok, remove: id}); gMerge([r.guest]); devModal(tok); toast(act === "reset" ? "Devices reset" : "Device removed"); }
+  catch(x){ if (x.message !== "auth") toast(x.message); b.disabled = false; } finally { busy(-1); }
+});
+
+/* ---------- Overview ---------- */
+function renderOverview(){
+  const w = totals("wedding"), s = totals("Sandeep"), a = totals("Akhila");
+  const all = {budget: w.budget + s.budget + a.budget, planned: w.planned + s.planned + a.planned, paid: w.paid + s.paid + a.paid};
+  const wdw = invWhen(invData()), days = Math.ceil(((wdw.ok ? wdw.utc : Date.UTC(2027, 2, 24, 16, 40)) - Date.now()) / 864e5);
+  const due = P.expenses.filter(x => x.data.due && expUSD(x) - paidUSD(x) > 0.5).map(x => ({x, d: x.data.due})).sort((p, q) => p.d.localeCompare(q.d));
+  const cancel = P.expenses.filter(x => x.data.cancelBy && daysTo(x.data.cancelBy) >= 0 && paidUSD(x) < expUSD(x) + 1).sort((p, q) => p.data.cancelBy.localeCompare(q.data.cancelBy));
+  const openTasks = P.tasks.filter(t => !t.data.done).sort((p, q) => (p.data.due || "9999").localeCompare(q.data.due || "9999") || byOrder(p, q));
+  const overCats = P.categories.filter(c => (+c.data.budget || 0) > 0 && catTotals(c).planned > +c.data.budget + 0.5);
+  const g = guestStats;
+  const budgetCard = (label, t, tab) => `<a class="stat" href="#${tab}" style="text-decoration:none;color:inherit"><div class="k">${label}</div>
+    <div class="v">${money(t.left)}</div><div class="d">left of ${money(t.budget)}</div>${meter(t.budget, t.planned, t.paid)}
+    <div class="d num">${money(t.planned)} planned · ${money(t.paid)} paid</div></a>`;
+  return `
+  <div class="head"><div><h2>Overview</h2><p class="sub">Everything at a glance. Open a tab to change anything.</p></div></div>
+  ${who && accounts[OTHER(who)] === false ? `<div class="note-box">${OTHER(who)} doesn't have a password yet. <button class="btn small" data-open-pw>Set ${OTHER(who)}'s password</button></div>` : ""}
+  <div class="grid g4">
+    <div class="stat"><div class="k">Wedding day</div><div class="v">${days > 0 ? days + " days" : "Today"}</div><div class="d">${esc(wdw.ok ? wdw.short : "Wed 24 Mar 2027 · muhurtham 9:40 AM")}</div></div>
+    <div class="stat"><div class="k">All budgets</div><div class="v">${money(all.budget)}</div><div class="d num">${money(all.planned)} planned · ${money(all.paid)} paid</div>${meter(all.budget, all.planned, all.paid)}</div>
+    <a class="stat" href="#guests" style="text-decoration:none;color:inherit"><div class="k">Guests</div><div class="v">${g ? g.coming : "—"}</div><div class="d">${g ? `coming from ${g.comingFamilies} ${g.comingFamilies === 1 ? "family" : "families"} · ${g.replied} of ${g.families} replied` : "Open the guest list"}</div></a>
+    <div class="stat"><div class="k">Open tasks</div><div class="v">${openTasks.length}</div><div class="d">${openTasks.filter(t => t.data.due && t.data.due < today()).length} overdue</div></div>
+  </div>
+  <div class="grid g3">${budgetCard("Wedding budget", w, "wedding")}${budgetCard("Sandeep", s, "sandeep")}${budgetCard("Akhila", a, "akhila")}</div>
+  ${overCats.length ? `<div class="alert">Over budget: ${overCats.map(c => `${esc(c.data.name)} (${money(catTotals(c).planned)} of ${money(+c.data.budget)})`).join(", ")}</div>` : ""}
+  <div class="grid g2">
+    <div class="panel"><div class="panel-h"><h3>Payments due</h3><a class="btn small" href="#wedding">Budgets</a></div><div class="panel-b">
+      ${due.length ? due.slice(0, 8).map(({x}) => { const bal = expUSD(x) - paidUSD(x), n = daysTo(x.data.due);
+        return `<div class="list-row"><div class="l"><div>${esc(x.data.name)}</div><div class="small muted">${x.data.scope === "wedding" ? "Wedding" : x.data.scope} · ${esc(catName(x.data.cat))}</div></div>
+          <div class="n num" style="text-align:right"><div class="strong">${money2(bal)}</div><div class="small ${n < 0 ? "late" : "muted"}">${n < 0 ? "overdue since " + shortDate(x.data.due) : "due " + shortDate(x.data.due)}</div></div></div>`; }).join("")
+        : `<div class="empty">No payments with a due date yet.</div>`}
+      ${cancel.length ? `<div class="sect small muted">Free cancellation deadlines: ${cancel.map(x => `${esc(x.data.name)} before ${shortDate(x.data.cancelBy)}`).join(" · ")}</div>` : ""}
+    </div></div>
+    <div class="panel"><div class="panel-h"><h3>Next tasks</h3><a class="btn small" href="#tasks">All tasks</a></div><div class="panel-b checks">
+      ${openTasks.length ? openTasks.slice(0, 7).map(t => `<label class="${t.data.due && t.data.due < today() ? "over" : ""}"><input type="checkbox" data-task="${t.id}"><span>${esc(t.data.text)} <span class="small muted">· ${t.data.due ? shortDate(t.data.due) : esc(t.data.when || "no date")}${assigneeOf(t) ? " · " + (assigneeOf(t) === "Both" ? "both" : esc(assigneeOf(t))) : ""}</span></span></label>`).join("")
+        : `<div class="empty">Every task is done.</div>`}
+    </div></div>
+  </div>
+  <div class="panel"><div class="panel-h"><h3>Latest updates</h3><div class="actions"><button class="btn small" data-new-update>Post an update</button><a class="btn small" href="#updates">All updates</a></div></div>
+    <div class="panel-b">${P.updates.length ? sortedUpdates().slice(0, 3).map(u => updateCard(u, true)).join("") : `<div class="empty">No updates yet.</div>`}</div></div>
+  <div class="panel"><div class="panel-h"><h3>Guests by function</h3><a class="btn small" href="#guests">Open guest list</a></div>
+    ${g ? `<div class="scroll"><table><thead><tr><th>Function</th><th class="n">Families invited</th><th class="n">People coming so far</th></tr></thead><tbody>
+      ${g.byEvent.map((r, i) => `<tr><td>${["Haldi","Pellikuthuru & Pellikoduku","Mehandi","Upanayanam","Wedding","Satyanarayana Vratham"][i]}</td><td class="n">${r.inv}</td><td class="n">${r.people}</td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="empty">Guest numbers appear here once families are on your guest list.</div>`}
+  </div>
+  ${settings().assumptions ? `<div class="note-box"><b>Planning assumptions.</b> ${esc(settings().assumptions)} <button class="btn link small" data-edit-assumptions>Edit</button></div>` : ""}`;
+}
+const catName = id => (P.categories.find(c => c.id === id) || {data: {name: "No category"}}).data.name;
+
+/* ---------- Budgets ---------- */
+const bFilters = {};
+function renderBudget(scope){
+  const t = totals(scope), cats = catsOf(scope), f = bFilters[scope] || (bFilters[scope] = {q: "", cat: "", st: ""});
+  const title = scope === "wedding" ? "Wedding budget" : scope + "'s budget";
+  const blurb = scope === "wedding" ? "The shared $30,000 plan. Estimates count as planned until you replace them with quotes." : `${scope}'s own attire, jewellery and flights. Kept separate from the wedding budget.`;
+  const mismatch = Math.abs(t.catBudgets - t.budget) > 0.5 && t.catBudgets > 0;
+  let ex = expOf(scope).filter(x => (!f.cat || x.data.cat === f.cat) && (!f.st || x.data.status === f.st)
+    && (!f.q || [x.data.name, x.data.vendor, x.data.notes, x.data.event].join(" ").toLowerCase().includes(f.q.toLowerCase())));
+  return `
+  <div class="head"><div><h2>${title}</h2><p class="sub">${blurb}</p></div>
+    <div class="actions"><label class="small muted">Exchange rate ₹<input class="inline-num" style="width:80px" type="number" min="1" step="0.01" id="rate-${scope}" value="${rate()}" data-rate> = $1</label>
+    <button class="btn primary" data-add-exp="${scope}">Add expense</button></div></div>
+  <div class="grid g4">
+    <div class="stat"><div class="k">Budget</div><div class="v"><input class="inline-num" style="font-family:var(--display);font-size:24px;width:150px;text-align:left" type="number" min="0" id="budget-${scope}" data-budget="${scope}" value="${t.budget}" aria-label="Total budget"></div><div class="d">Click the number to change it</div></div>
+    <div class="stat"><div class="k">Planned</div><div class="v">${money(t.planned)}</div><div class="d">${money(t.committed)} quoted or booked</div></div>
+    <div class="stat"><div class="k">Paid</div><div class="v">${money(t.paid)}</div><div class="d">${money(t.planned - t.paid)} still to pay</div></div>
+    <div class="stat"><div class="k">Left to plan</div><div class="v ${t.left < 0 ? "over" : ""}">${money(t.left)}</div>${meter(t.budget, t.planned, t.paid)}</div>
+  </div>
+  ${mismatch ? `<div class="alert">Category budgets add up to ${money(t.catBudgets)}, which is ${t.catBudgets > t.budget ? money(t.catBudgets - t.budget) + " more" : money(t.budget - t.catBudgets) + " less"} than the ${money(t.budget)} budget.</div>` : ""}
+  <div class="panel"><div class="panel-h"><div><h3>Categories</h3><p class="sub">Change a budget right in the table. Dark bar: paid. Green: planned.</p></div><button class="btn small" data-add-cat="${scope}">Add category</button></div>
+    <div class="scroll"><table><thead><tr><th>Category</th><th class="n">Budget</th><th class="n">Planned</th><th class="n hide-sm">Paid</th><th class="n">Left</th><th style="width:18%" class="hide-sm"></th><th></th></tr></thead><tbody>
+    ${cats.map(c => { const ct = catTotals(c), b = +c.data.budget || 0, left = b - ct.planned;
+      return `<tr><td><div class="strong">${esc(c.data.name)}</div>${c.data.desc ? `<div class="small muted">${esc(c.data.desc)}</div>` : ""}</td>
+      <td class="n"><input class="inline-num" type="number" min="0" id="cb-${c.id}" data-catbudget="${c.id}" value="${b}" aria-label="Budget for ${esc(c.data.name)}"></td>
+      <td class="n">${money(ct.planned)}</td><td class="n hide-sm">${money(ct.paid)}</td><td class="n ${left < -0.5 ? "over" : ""}">${b ? money(left) : "—"}</td>
+      <td class="hide-sm">${meter(b, ct.planned, ct.paid)}</td>
+      <td class="n"><button class="btn link small" data-edit-cat="${c.id}">Edit</button></td></tr>`; }).join("") || `<tr><td colspan="7" class="empty">No categories yet.</td></tr>`}
+    </tbody></table></div></div>
+  <div class="panel"><div class="panel-h"><div><h3>Expenses</h3><p class="sub">Click an expense to edit it or record payments.</p></div><button class="btn small primary" data-add-exp="${scope}">Add expense</button></div>
+    <div class="filters">
+      <input type="search" id="q-${scope}" placeholder="Search expenses" value="${esc(f.q)}" data-bf="q" data-scope="${scope}" aria-label="Search expenses">
+      <select id="fc-${scope}" data-bf="cat" data-scope="${scope}" aria-label="Category"><option value="">All categories</option>${cats.map(c => `<option value="${c.id}" ${f.cat === c.id ? "selected" : ""}>${esc(c.data.name)}</option>`).join("")}</select>
+      <select id="fs-${scope}" data-bf="st" data-scope="${scope}" aria-label="Status"><option value="">Every status</option>${STATUSES.map(s => `<option ${f.st === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Expense</th><th class="hide-sm">Category</th><th>Status</th><th class="n">Amount</th><th class="n">Paid</th><th class="n">Balance</th><th class="hide-sm">Due</th></tr></thead><tbody>
+    ${ex.map(x => { const d = x.data, amt = expUSD(x), pd = paidUSD(x), bal = amt - pd, n = d.due ? daysTo(d.due) : null;
+      return `<tr class="click" data-open-exp="${x.id}" tabindex="0"><td><div class="strong">${esc(d.name)}</div><div class="small muted">${esc([d.vendor, d.event].filter(Boolean).join(" · "))}${(d.payments || []).length ? ` · ${d.payments.length} payment${d.payments.length > 1 ? "s" : ""}` : ""}</div></td>
+      <td class="hide-sm small">${esc(catName(d.cat))}</td><td>${statusPill(d.status)}</td>
+      <td class="n">${fmtAmt(d.amount, d.currency)}</td><td class="n">${money2(pd)}</td><td class="n ${bal > 0.5 && n != null && n < 0 ? "late" : ""}">${bal > 0.5 ? money2(bal) : "—"}</td>
+      <td class="hide-sm small ${bal > 0.5 && n != null && n < 0 ? "late" : ""}">${d.due ? shortDate(d.due) : ""}</td></tr>`; }).join("")
+      || `<tr><td colspan="7" class="empty">${expOf(scope).length ? "No expenses match these filters." : `No expenses yet. Choose “Add expense” to start ${scope === "wedding" ? "" : scope + "'s "}list.`}</td></tr>`}
+    </tbody></table></div></div>`;
+}
+const statusPill = s => `<span class="pill ${{Estimate: "", Quoted: "wait", Booked: "info", Paid: "ok"}[s] || ""}">${esc(s || "Estimate")}</span>`;
+
+/* ---------- Schedule ---------- */
+function renderSchedule(){
+  const ev = P.events.slice().sort(byOrder), tl = P.timeline.slice().sort(byOrder);
+  const moveBtns = (col, it, i, n) => `<button class="btn link small" data-move="${col}|${it.id}|-1" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button><button class="btn link small" data-move="${col}|${it.id}|1" ${i === n - 1 ? "disabled" : ""} aria-label="Move down">↓</button>`;
+  return `
+  <div class="head"><div><h2>Schedule</h2><p class="sub">Main events Sunday to Wednesday, with the Vratham on Thursday or Friday.</p></div></div>
+  <div class="panel"><div class="panel-h"><h3>Event schedule</h3><button class="btn small primary" data-add="events">Add event</button></div>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Event</th><th class="hide-sm">Where</th><th class="n">Guests</th><th></th></tr></thead><tbody>
+    ${ev.map((it, i) => `<tr><td class="small" style="white-space:nowrap">${esc(it.data.date)}</td><td><div class="strong">${esc(it.data.name)}</div>${it.data.notes ? `<div class="small muted">${esc(it.data.notes)}</div>` : ""}</td><td class="hide-sm small">${esc(it.data.where)}</td><td class="n small">${esc(it.data.guests)}</td>
+      <td class="n" style="white-space:nowrap">${moveBtns("events", it, i, ev.length)}<button class="btn link small" data-edit="events|${it.id}">Edit</button></td></tr>`).join("") || `<tr><td colspan="5" class="empty">No events yet.</td></tr>`}
+    </tbody></table></div></div>
+  <div class="panel"><div class="panel-h"><div><h3>Wedding day · Wed 24 Mar</h3><p class="sub">Muhurtham 9:40 AM. Upanayanam from about 3:40 AM, wedding rituals from about 6:40 AM.</p></div><button class="btn small primary" data-add="timeline">Add step</button></div>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>What happens</th><th></th></tr></thead><tbody>
+    ${tl.map((it, i) => `<tr><td class="small" style="white-space:nowrap">${esc(it.data.time)}</td><td ${/muhurtham/i.test(it.data.text) ? 'class="strong"' : ""}>${esc(it.data.text)}</td>
+      <td class="n" style="white-space:nowrap">${moveBtns("timeline", it, i, tl.length)}<button class="btn link small" data-edit="timeline|${it.id}">Edit</button></td></tr>`).join("") || `<tr><td colspan="3" class="empty">No steps yet.</td></tr>`}
+    </tbody></table></div></div>`;
+}
+
+/* ---------- Vendors ---------- */
+function renderVendors(){
+  const vs = P.vendors.slice().sort(byOrder);
+  return `
+  <div class="head"><div><h2>Vendors</h2><p class="sub">Confirm these points before signing each contract.</p></div><button class="btn primary" data-add="vendors">Add vendor</button></div>
+  <div class="cards">${vs.map(v => { const d = v.data, c = d.cat ? P.categories.find(x => x.id === d.cat) : null, ct = c ? catTotals(c) : null, done = (d.checklist || []).filter(x => x.done).length;
+    return `<div class="card"><div class="card-h"><div><b>${esc(d.role)}</b>${d.name ? `<div class="small">${esc(d.name)}</div>` : `<div class="small muted">Not chosen yet</div>`}</div>
+      <select class="inline" data-vstatus="${v.id}" aria-label="Status for ${esc(d.role)}">${VENDOR_STATUS.map(s => `<option ${d.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+      <dl class="kv">${d.contact ? `<dt>Contact</dt><dd>${esc(d.contact)}</dd>` : ""}${d.quote ? `<dt>Quote</dt><dd>${esc(d.quote)}</dd>` : ""}${c ? `<dt>Budget</dt><dd>${esc(c.data.name)}: ${money(ct.planned)} planned of ${money(+c.data.budget || 0)}</dd>` : ""}</dl>
+      <div class="small muted">${done} of ${(d.checklist || []).length} confirmed</div>
+      <div class="checks">${(d.checklist || []).map((x, i) => `<label class="${x.done ? "done" : ""}"><input type="checkbox" data-vcheck="${v.id}|${i}" ${x.done ? "checked" : ""}><span>${esc(x.t)}</span></label>`).join("")}</div>
+      ${d.notes ? `<div class="small">${esc(d.notes)}</div>` : ""}
+      <div class="card-h" style="align-items:center"><span class="stamp">${stamp(v)}</span><button class="btn small" data-edit="vendors|${v.id}">Edit</button></div></div>`; }).join("") || `<div class="empty">No vendors yet.</div>`}</div>`;
+}
+
+/* ---------- Stay ---------- */
+function renderStay(){
+  const st = P.stays.slice().sort(byOrder), booked = st.filter(s => s.data.status === "Booked"), other = st.filter(s => s.data.status !== "Booked");
+  const bookedTotal = booked.reduce((s, x) => s + (+x.data.total || 0), 0), budget = (P.categories.find(c => c.id === "c-stay") || {data: {budget: 9000}}).data.budget;
+  const hc = settings().hostChecklist || [];
+  const card = s => { const d = s.data, pd = d.paymentDue && daysTo(d.paymentDue), cb = d.cancelBy && daysTo(d.cancelBy);
+    return `<div class="card"><div class="card-h"><div><b>${esc(d.name)}</b><div class="small muted">${esc([d.area, d.dates].filter(Boolean).join(" · "))}</div></div>
+      <select class="inline" data-sstatus="${s.id}" aria-label="Status for ${esc(d.name)}">${["Booked","Shortlisted","Not chosen"].map(x => `<option ${d.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+      <dl class="kv"><dt>Total</dt><dd class="num strong">${money2(+d.total || 0)}</dd>${d.sleeps ? `<dt>Sleeps</dt><dd>${esc(d.sleeps)} · ${esc(d.rooms || "")}</dd>` : ""}${d.rating ? `<dt>Rating</dt><dd>${esc(d.rating)}</dd>` : ""}
+      ${d.paymentDue ? `<dt>Payment due</dt><dd class="${pd < 0 ? "late" : ""}">${fmtDate(d.paymentDue)}</dd>` : ""}${d.cancelBy ? `<dt>Free cancellation</dt><dd>before ${fmtDate(d.cancelBy)}${cb >= 0 ? ` <span class="muted">(${cb} days)</span>` : ""}</dd>` : ""}</dl>
+      ${d.highlights ? `<div class="small">${esc(d.highlights)}</div>` : ""}
+      <div class="card-h" style="align-items:center"><span class="stamp">${stamp(s)}</span><button class="btn small" data-edit="stays|${s.id}">Edit</button></div></div>`; };
+  return `
+  <div class="head"><div><h2>Stay</h2><p class="sub">About 20 family members. Payments for the homes are tracked in Wedding budget › Stay.</p></div><button class="btn primary" data-add="stays">Add a home</button></div>
+  <div class="grid g3">
+    <div class="stat"><div class="k">Booked</div><div class="v">${booked.length} homes</div><div class="d">${booked.map(b => esc(b.data.area)).join(" + ")}</div></div>
+    <div class="stat"><div class="k">Booked total</div><div class="v">${money2(bookedTotal)}</div><div class="d">of the ${money(+budget || 0)} stay budget</div></div>
+    <div class="stat"><div class="k">Under budget by</div><div class="v ${bookedTotal > budget ? "over" : ""}">${money2(budget - bookedTotal)}</div><div class="d">Put savings into contingency first</div></div>
+  </div>
+  <h3>Booked</h3><div class="cards">${booked.map(card).join("") || `<div class="empty">Nothing booked yet.</div>`}</div>
+  <div class="panel"><div class="panel-h"><div><h3>Before booking, ask each host about</h3><p class="sub">Tick each one once the hosts have agreed.</p></div><button class="btn small" data-edit-hostlist>Edit list</button></div>
+    <div class="panel-b checks">${hc.map((x, i) => `<label class="${x.done ? "done" : ""}"><input type="checkbox" data-hcheck="${i}" ${x.done ? "checked" : ""}><span>${esc(x.t)}</span></label>`).join("") || `<div class="muted">No questions yet.</div>`}</div></div>
+  <details class="panel" ${other.length ? "" : "hidden"}><summary class="panel-h" style="cursor:pointer;list-style:revert"><h3 style="display:inline">Other shortlisted homes (${other.length})</h3></summary>
+    <div class="panel-b"><div class="cards">${other.map(card).join("")}</div></div></details>`;
+}
+
+/* ---------- Venues ---------- */
+function renderVenues(){
+  const vs = P.venues.slice().sort(byOrder), s = settings();
+  const table = (kind, title, sub) => { const rows = vs.filter(v => v.data.kind === kind);
+    return `<div class="panel"><div class="panel-h"><div><h3>${title}</h3><p class="sub">${sub}</p></div></div>
+    <div class="scroll"><table><thead><tr><th>Rank</th><th>Venue</th><th class="hide-sm">Why it fits · watch-outs</th>${kind === "Hall" ? '<th class="n">From (USD)</th><th class="hide-sm">Capacity</th>' : ""}<th>Status</th><th></th></tr></thead><tbody>
+    ${rows.map(v => { const d = v.data; return `<tr><td class="small">${esc(d.rank)}</td><td><div class="strong">${esc(d.name)}</div><div class="small muted">${esc(d.location)}</div>${d.contact ? `<div class="small">${esc(d.contact)}</div>` : ""}</td>
+      <td class="hide-sm small">${esc(d.why)}${d.watch ? `<div class="muted">Watch: ${esc(d.watch)}</div>` : ""}${d.notes ? `<div>${esc(d.notes)}</div>` : ""}</td>
+      ${kind === "Hall" ? `<td class="n small">${esc(d.price)}</td><td class="hide-sm small">${esc(d.capacity)}</td>` : ""}
+      <td><select class="inline" data-venstatus="${v.id}" aria-label="Status for ${esc(d.name)}">${VENUE_STATUS.map(x => `<option ${d.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></td>
+      <td class="n"><button class="btn link small" data-edit="venues|${v.id}">Edit</button></td></tr>`; }).join("") || `<tr><td colspan="7" class="empty">None yet.</td></tr>`}
+    </tbody></table></div></div>`; };
+  return `
+  <div class="head"><div><h2>Venues</h2><p class="sub">Temple halls fit the plan best: they handle homams and early muhurthams and usually allow Indian catering.</p></div><button class="btn primary" data-add="venues">Add venue</button></div>
+  ${table("Temple", "Temples and community halls", "None publish prices, so call each one for a quote.")}
+  ${table("Hall", "Wedding halls", "Starting prices; food and service fees are usually extra.")}
+  <div class="grid g2">
+    <div class="panel"><div class="panel-h"><div><h3>Venue inquiry email</h3><p class="sub">Add your phone number before sending.</p></div><div class="actions"><button class="btn small" data-copy-email>Copy email</button><button class="btn small" data-edit-email>Edit</button></div></div>
+      <div class="panel-b"><div class="small"><b>Subject:</b> ${esc(s.inquirySubject)}</div><div class="note-box small" style="white-space:pre-wrap;margin-top:8px;max-height:280px;overflow:auto">${esc(s.inquiryEmail)}</div></div></div>
+    <div class="panel"><div class="panel-h"><h3>Questions to ask each venue</h3><button class="btn small" data-edit-questions>Edit</button></div>
+      <div class="panel-b"><ol style="margin:0;padding-left:20px">${(s.venueQuestions || []).map(q => `<li style="margin:4px 0">${esc(q)}</li>`).join("")}</ol></div></div>
+  </div>`;
+}
+
+/* ---------- Tasks ---------- */
+const TF = {st: "open", due: "", who: ""};
+const ASSIGNEES = ["Unassigned", "Sandeep", "Akhila", "Both"];
+const assigneeOf = t => t.data.assignee && t.data.assignee !== "Unassigned" ? t.data.assignee : "";
+function taskMatches(t, f){
+  const d = t.data, a = assigneeOf(t);
+  if (f.who === "me" && !(a === who || a === "Both")) return false;
+  if (["Sandeep", "Akhila"].includes(f.who) && !(a === f.who || a === "Both")) return false;
+  if (f.who === "none" && a) return false;
+  if (f.due){
+    if (f.due === "nodate") return !d.due;
+    if (!d.due) return false;
+    const n = daysTo(d.due);
+    if (f.due === "overdue") return n < 0 && !d.done;
+    if (f.due === "week") return n <= 7 && (n >= 0 || !d.done);
+    if (f.due === "month") return n <= 31 && (n >= 0 || !d.done);
+    if (f.due === "later") return n > 31;
+  }
+  return true;
+}
+const whoPill = a => a ? `<span class="pill ${a === "Both" ? "wait" : "info"}">${a === "Both" ? "Sandeep + Akhila" : esc(a)}</span>` : `<span class="pill">Unassigned</span>`;
+function renderTasks(){
+  const ts = P.tasks.slice().sort((p, q) => (p.data.due || "9999").localeCompare(q.data.due || "9999") || byOrder(p, q));
+  const scoped = ts.filter(t => taskMatches(t, TF));
+  const list = scoped.filter(t => TF.st === "all" || (TF.st === "done" ? t.data.done : !t.data.done));
+  const n = {open: scoped.filter(t => !t.data.done).length, done: scoped.filter(t => t.data.done).length};
+  const mine = ts.filter(t => !t.data.done && taskMatches(t, {who: "me"})).length;
+  const sel = (id, key, opts) => `<select id="${id}" data-tf="${key}" aria-label="${key === "due" ? "Due date" : "Assigned to"}">${opts.map(([v, l]) => `<option value="${v}" ${TF[key] === v ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+  return `
+  <div class="head"><div><h2>Tasks</h2><p class="sub">${mine} open ${mine === 1 ? "task is" : "tasks are"} assigned to you. Tick a task when it's done, or choose Edit to change it.</p></div><button class="btn primary" data-add="tasks">Add task</button></div>
+  <div class="panel"><div class="filters" style="padding-top:14px">
+      ${[["open", `To do (${n.open})`], ["done", `Done (${n.done})`], ["all", "All"]].map(([k, l]) => `<button class="btn small ${TF.st === k ? "primary" : ""}" data-tfilter="${k}">${l}</button>`).join("")}
+      ${sel("tf-due", "due", [["", "Any due date"], ["overdue", "Overdue"], ["week", "Due in the next 7 days"], ["month", "Due in the next 30 days"], ["later", "Due later"], ["nodate", "No due date"]])}
+      ${sel("tf-who", "who", [["", "Anyone"], ["me", "Assigned to me"], ["Sandeep", "Sandeep"], ["Akhila", "Akhila"], ["none", "Unassigned"]])}
+      ${TF.due || TF.who ? `<button class="btn small link" data-tclear>Clear filters</button>` : ""}</div>
+    ${TF.due === "week" || TF.due === "month" ? `<p class="small muted" style="margin:0 18px 8px">Overdue tasks are included, since they're due too.</p>` : ""}
+    <div class="panel-b">${list.map(t => { const d = t.data, late = !d.done && d.due && d.due < today(), soon = !d.done && d.due && !late && daysTo(d.due) <= 7;
+      return `<div class="list-row"><div class="l" style="display:flex;gap:10px;align-items:flex-start">
+          <input type="checkbox" data-task="${t.id}" ${d.done ? "checked" : ""} aria-label="Mark “${esc(d.text)}” done" style="margin-top:4px;width:17px;height:17px;accent-color:var(--forest);flex:none">
+          <div style="min-width:0"><div style="${d.done ? "color:var(--muted);text-decoration:line-through" : ""}">${esc(d.text)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px">${whoPill(assigneeOf(t))}
+              <span class="small ${late ? "late" : soon ? "strong" : "muted"}">${d.due ? (late ? "Overdue · was due " : "Due ") + fmtDate(d.due) : "No due date"}${d.when ? ` · ${esc(d.when)}` : ""}</span></div>
+            ${d.notes ? `<div class="small muted" style="margin-top:3px">${esc(d.notes)}</div>` : ""}
+            ${updatesFor("task", t.id).length ? `<button class="btn link small" style="padding:2px 0" data-task-updates="${t.id}">${updatesFor("task", t.id).length} update${updatesFor("task", t.id).length > 1 ? "s" : ""}</button>` : ""}</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn small" data-new-update="${t.id}">Post update</button><button class="btn small" data-edit="tasks|${t.id}">Edit</button></div></div>`; }).join("")
+      || `<div class="empty">${TF.due || TF.who ? "No tasks match these filters." : TF.st === "done" ? "Nothing ticked off yet." : "Nothing left to do here."}</div>`}</div></div>`;
+}
+
+/* ---------- Updates ---------- */
+const UF = {q: "", cat: "", task: "", ev: "", by: ""};
+const SCOPE_LABEL = {wedding: "Wedding budget", Sandeep: "Sandeep's budget", Akhila: "Akhila's budget"};
+const SCOPE_TAB = {wedding: "wedding", Sandeep: "sandeep", Akhila: "akhila"};
+function catOptions(sel, blank = "None"){
+  return `<option value="">${blank}</option>` + ["wedding", "Sandeep", "Akhila"].map(sc => `<optgroup label="${SCOPE_LABEL[sc]}">${catsOf(sc).map(c => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.data.name)}</option>`).join("")}</optgroup>`).join("");
+}
+function taskOptions(sel, blank = "None"){
+  const ts = P.tasks.slice().sort((a, b) => (a.data.done - b.data.done) || (a.data.due || "9999").localeCompare(b.data.due || "9999"));
+  const cut = t => t.length > 70 ? t.slice(0, 68) + "…" : t;
+  return `<option value="">${blank}</option>` + ts.map(t => `<option value="${t.id}" ${t.id === sel ? "selected" : ""}>${t.data.done ? "✓ " : ""}${esc(cut(t.data.text))}</option>`).join("");
+}
+const evOptions = (sel, blank = "None") => `<option value="">${blank}</option>` + FUNCTIONS.map(f => `<option ${f === sel ? "selected" : ""}>${f}</option>`).join("");
+const updatesFor = (key, id) => P.updates.filter(u => u.data[key] === id);
+function updateChips(u){
+  const d = u.data, out = [];
+  if (d.task){ const t = P.tasks.find(x => x.id === d.task); out.push(t ? `<button class="pill info" style="border:0;cursor:pointer" data-goto-task="${t.id}" title="Open in Tasks">Task: ${esc(t.data.text.length > 48 ? t.data.text.slice(0, 46) + "…" : t.data.text)}</button>` : `<span class="pill">Task deleted</span>`); }
+  if (d.cat){ const c = P.categories.find(x => x.id === d.cat); out.push(c ? `<button class="pill ok" style="border:0;cursor:pointer" data-goto-cat="${c.id}" title="Open the budget">${esc(SCOPE_LABEL[c.data.scope].replace(" budget", ""))} · ${esc(c.data.name)}</button>` : `<span class="pill">Category deleted</span>`); }
+  if (d.event) out.push(`<button class="pill wait" style="border:0;cursor:pointer" data-filter-ev="${esc(d.event)}" title="Show updates for this function">${esc(d.event)}</button>`);
+  return out.join("");
+}
+/* ---------- attachments: private files, fetched as short-lived links ---------- */
+const FILE_OK = {"image/jpeg": 1, "image/png": 1, "image/webp": 1, "image/gif": 1, "image/heic": 1, "image/heif": 1, "application/pdf": 1};
+const MAX_FILES = 10, MAX_MB = 15;
+const FURL = {};
+const isImg = a => /^image\//.test(a.type);
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+function attHTML(list, compact){
+  if (!list || !list.length) return "";
+  return `<div class="atts${compact ? " sm" : ""}">${list.map(a => isImg(a)
+    ? `<a class="att img" data-fkey="${esc(a.key)}" target="_blank" rel="noopener" title="${esc(a.name)}"><img alt="${esc(a.name)}" data-fimg="${esc(a.key)}"></a>`
+    : `<a class="att doc" data-fkey="${esc(a.key)}" target="_blank" rel="noopener" title="${esc(a.name)}"><b class="ic${isImg(a) ? " pic" : ""}">PDF</b><span>${esc(a.name)}</span></a>`).join("")}</div>`;
+}
+const fresh = k => FURL[k] && FURL[k].exp > Date.now() + 60e3;
+async function fileUrls(keys){
+  const need = [...new Set(keys)].filter(k => !fresh(k));
+  for (let i = 0; i < need.length; i += 200){
+    const r = await api("/admin/files/urls", {keys: need.slice(i, i + 200)});
+    const exp = Date.now() + (r.expiresIn || 3600) * 1000 - 120e3;
+    Object.entries(r.urls || {}).forEach(([k, url]) => FURL[k] = {url, exp});
+  }
+}
+function paintFiles(root = document){
+  root.querySelectorAll("[data-fkey]").forEach(a => { const f = FURL[a.dataset.fkey]; if (f) a.href = f.url; });
+  root.querySelectorAll("img[data-fimg]").forEach(img => { const f = FURL[img.dataset.fimg]; if (f && img.getAttribute("src") !== f.url) img.src = f.url; });
+}
+async function hydrateFiles(){
+  const keys = [...document.querySelectorAll("[data-fkey]")].map(a => a.dataset.fkey);
+  if (!keys.length) return;
+  try { await fileUrls(keys); paintFiles(); } catch(e){}
+}
+document.addEventListener("error", e => { const img = e.target; if (img.tagName === "IMG" && img.dataset.fimg && img.src){
+  const a = img.closest(".att"); if (a && !a.classList.contains("doc")){ const name = img.alt; a.className = "att doc"; a.innerHTML = `<b class="ic pic">IMG</b><span>${esc(name)}</span>`; } } }, true);
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-fkey]"); if (!a || fresh(a.dataset.fkey)) return;
+  e.preventDefault(); const w = window.open("", "_blank");
+  fileUrls([a.dataset.fkey]).then(() => { const f = FURL[a.dataset.fkey]; if (f){ if (w) w.location = f.url; else location.href = f.url; paintFiles(); } else if (w) w.close(); })
+    .catch(err => { if (w) w.close(); if (err.message !== "auth") toast("That file couldn't be opened. Try again."); });
+});
+function uploadOne(file, row){
+  return new Promise(async (done, fail) => {
+    let t;
+    try { t = await api("/admin/files/upload", {name: file.name, type: file._type, size: file.size}); } catch(e){ return fail(e); }
+    const fd = new FormData(); Object.entries(t.fields).forEach(([k, v]) => fd.append(k, v)); fd.append("file", file);
+    const x = new XMLHttpRequest(); x.open("POST", t.url);
+    x.upload.onprogress = ev => { if (ev.lengthComputable && row) row.querySelector(".bar i").style.width = (ev.loaded / ev.total * 100).toFixed(0) + "%"; };
+    x.onload = () => x.status >= 200 && x.status < 300 ? done({key: t.key, name: file.name.slice(0, 120), type: file._type, size: file.size}) : fail(new Error("The upload didn't finish. Try again."));
+    x.onerror = () => fail(new Error("The upload didn't finish. Check your connection and try again."));
+    x.send(fd);
+  });
+}
+function fileType(f){
+  if (FILE_OK[f.type]) return f.type;
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  return {jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", heic: "image/heic", heif: "image/heif", pdf: "application/pdf"}[ext] || "";
+}
+
+function updateCard(u, compact){
+  const d = u.data, edited = d.editedAt ? " · edited" : "";
+  return `<div class="list-row" style="align-items:flex-start"><div class="l" style="display:flex;gap:12px;min-width:0">
+      <div aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:${u.by === "Akhila" ? "#F3E3D3" : "#E0E9DC"};color:var(--forest);display:flex;align-items:center;justify-content:center;font-weight:600">${esc((u.by || "?").slice(0, 1))}</div>
+      <div style="min-width:0"><div class="small muted"><b style="color:var(--ink)">${esc(u.by || "Someone")}</b> · ${fmtDate(d.date)}${edited}</div>
+        ${d.text ? `<div style="white-space:pre-wrap;margin-top:2px;overflow-wrap:anywhere">${esc(compact && d.text.length > 180 ? d.text.slice(0, 178) + "…" : d.text)}</div>` : ""}
+        ${attHTML(d.attachments, compact)}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${updateChips(u)}</div></div></div>
+    ${compact ? "" : `<button class="btn small" data-edit-update="${u.id}">Edit</button>`}</div>`;
+}
+const sortedUpdates = () => P.updates.slice().sort((a, b) => (b.data.date || "").localeCompare(a.data.date || "") || (b.data.created || 0) - (a.data.created || 0));
+function renderUpdates(){
+  const f = UF, q = f.q.toLowerCase();
+  const list = sortedUpdates().filter(u => (!f.cat || u.data.cat === f.cat) && (!f.task || u.data.task === f.task) && (!f.ev || u.data.event === f.ev) && (!f.by || u.by === f.by) && (!q || (u.data.text + " " + (u.data.attachments || []).map(a => a.name).join(" ")).toLowerCase().includes(q)));
+  const any = f.q || f.cat || f.task || f.ev || f.by;
+  return `
+  <div class="head"><div><h2>Updates</h2><p class="sub">Notes on what's happened, like a call with a vendor or a decision you made. Link each one to a task, a budget category or a function.</p></div><button class="btn primary" data-new-update>Post an update</button></div>
+  <div class="panel"><div class="filters" style="padding-top:14px">
+      <input type="search" id="uf-q" data-uf="q" placeholder="Search updates" value="${esc(f.q)}" aria-label="Search updates">
+      <select id="uf-cat" data-uf="cat" aria-label="Category">${catOptions(f.cat, "All categories")}</select>
+      <select id="uf-task" data-uf="task" aria-label="Task" style="max-width:260px">${taskOptions(f.task, "All tasks")}</select>
+      <select id="uf-ev" data-uf="ev" aria-label="Function">${evOptions(f.ev, "All functions")}</select>
+      <select id="uf-by" data-uf="by" aria-label="Posted by"><option value="">Posted by anyone</option>${["Sandeep", "Akhila"].map(n => `<option ${f.by === n ? "selected" : ""}>${n}</option>`).join("")}</select>
+      ${any ? `<button class="btn small link" data-uclear>Clear filters</button>` : ""}</div>
+    <div class="panel-b">${list.map(u => updateCard(u)).join("") || `<div class="empty">${any ? "No updates match these filters." : "No updates yet. Choose “Post an update” to add the first one."}</div>`}</div></div>`;
+}
+function openUpdate(id, preset = {}){
+  const it = id ? P.updates.find(x => x.id === id) : null, d = it ? it.data : {date: today(), text: "", task: preset.task || "", cat: preset.cat || "", event: preset.event || ""};
+  openModal(`<h3 id="mTitle">${it ? "Edit update" : "Post an update"}</h3><div class="stamp">${it ? `Posted by ${esc(it.by || "someone")}` : `Posting as ${esc(who)}`}</div>
+    <div class="fgrid">
+      <div class="field full"><label for="u-text">Update</label><textarea id="u-text" style="min-height:110px" placeholder="Called SVK Temple: 3:00 AM access is possible with approval. They'll email the rental form.">${esc(d.text)}</textarea></div>
+      <div class="field"><label for="u-date">Date</label><input id="u-date" type="date" value="${esc(d.date)}"></div>
+      <div class="field"><label for="u-ev">Function (optional)</label><select id="u-ev">${evOptions(d.event)}</select></div>
+      <div class="field full"><label for="u-task">Task (optional)</label><select id="u-task">${taskOptions(d.task)}</select></div>
+      <div class="field full"><label for="u-cat">Budget category (optional)</label><select id="u-cat">${catOptions(d.cat)}</select></div>
+      <div class="field full"><label for="u-files">Photos and PDFs (optional)</label>
+        <div class="drop" id="u-drop">Drag photos or PDFs here, or <label for="u-files">choose files</label><input id="u-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif,application/pdf" style="position:absolute;opacity:0;width:1px;height:1px">
+          <div class="small" style="margin-top:4px">Up to ${MAX_FILES} files, ${MAX_MB} MB each. Only the two of you can open them.</div></div>
+        <div class="up-list" id="u-att"></div></div>
+    </div>
+    <p class="msg" id="u-msg" hidden></p>
+    <div class="foot"><div class="grp">${it ? '<button class="btn danger" id="u-del">Delete</button>' : ""}</div>
+      <div class="grp"><button class="btn" id="u-cancel">Cancel</button><button class="btn primary" id="u-save">${it ? "Save" : "Post update"}</button></div></div>`);
+  const att = (d.attachments || []).map(a => ({...a})), added = [], uploads = new Set();
+  let saved = false, closed = false;
+  const msg = m => { $("u-msg").textContent = m; $("u-msg").hidden = !m; };
+  onModalClose = () => { closed = true; if (!saved && added.length) api("/admin/files/delete", {keys: added.slice()}).catch(() => {}); };
+  const drawAtt = () => {
+    const box = $("u-att"); if (!box) return;
+    box.querySelectorAll(".up.done").forEach(r => r.remove());
+    box.insertAdjacentHTML("afterbegin", att.map((a, i) => `<div class="up done"><div class="th">${isImg(a) ? `<img alt="" data-fimg="${esc(a.key)}" src="${esc(a._local || (FURL[a.key] || {}).url || "")}">` : `<b class="ic" style="font-size:11px;font-weight:700;color:#fff;background:#A34A36;border-radius:4px;padding:3px 5px">PDF</b>`}</div>
+      <div style="min-width:0"><div class="nm">${esc(a.name)}</div><div class="small muted">${kb(a.size || 0)}</div></div>
+      <button class="btn small link" type="button" data-rm-att="${i}" aria-label="Remove ${esc(a.name)}">Remove</button></div>`).join(""));
+    box.querySelectorAll("[data-rm-att]").forEach(b => b.onclick = () => {
+      const [a] = att.splice(+b.dataset.rmAtt, 1);
+      const j = added.indexOf(a.key); if (j >= 0){ added.splice(j, 1); api("/admin/files/delete", {keys: [a.key]}).catch(() => {}); }
+      drawAtt();
+    });
+    const imgs = att.filter(a => !a._local && isImg(a)).map(a => a.key);
+    if (imgs.length) fileUrls(imgs).then(() => paintFiles(box)).catch(() => {});
+  };
+  const addFiles = files => {
+    const notes = []; msg("");
+    for (const f of files){
+      const type = fileType(f);
+      if (!type){ notes.push(`“${f.name}” isn't a photo or PDF, so it wasn't added.`); continue; }
+      if (f.size > MAX_MB * 1048576){ notes.push(`“${f.name}” is larger than ${MAX_MB} MB, so it wasn't added.`); continue; }
+      if (att.length + uploads.size >= MAX_FILES){ notes.push(`You can attach up to ${MAX_FILES} files to one update.`); break; }
+      f._type = type;
+      const local = /^image\/(jpeg|png|webp|gif)$/.test(type) ? URL.createObjectURL(f) : "";
+      const row = document.createElement("div"); row.className = "up";
+      row.innerHTML = `<div class="th">${local ? `<img alt="" src="${local}">` : `<b class="ic" style="font-size:11px;font-weight:700;color:#fff;background:${type === "application/pdf" ? "#A34A36" : "var(--forest)"};border-radius:4px;padding:3px 5px">${type === "application/pdf" ? "PDF" : "IMG"}</b>`}</div>
+        <div style="min-width:0"><div class="nm">${esc(f.name)}</div><div class="bar"><i></i></div></div><span class="small muted">Uploading…</span>`;
+      $("u-att").appendChild(row); uploads.add(row); $("u-save").disabled = true;
+      uploadOne(f, row).then(a => {
+        if (closed){ api("/admin/files/delete", {keys: [a.key]}).catch(() => {}); return; }
+        added.push(a.key); att.push({...a, _local: local}); row.remove(); drawAtt();
+      }).catch(e => {
+        if (e.message === "auth") return;
+        row.querySelector(".bar").outerHTML = `<div class="err">${esc(e.message)}</div>`; row.lastElementChild.outerHTML = `<button class="btn small link" type="button">Dismiss</button>`;
+        row.lastElementChild.onclick = () => row.remove();
+      }).finally(() => { uploads.delete(row); if (!closed) $("u-save").disabled = uploads.size > 0; });
+    }
+    msg(notes.join(" "));
+  };
+  drawAtt();
+  $("u-files").onchange = e => { addFiles([...e.target.files]); e.target.value = ""; };
+  const drop = $("u-drop");
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => addFiles([...(e.dataTransfer.files || [])]));
+  $("u-cancel").onclick = closeModal;
+  $("u-save").onclick = () => {
+    if (uploads.size){ msg("Wait for the files to finish uploading."); return; }
+    const text = $("u-text").value.trim();
+    if (!text && !att.length){ msg("Write the update or attach a file first."); $("u-text").focus(); return; }
+    const nd = {...d, text, date: $("u-date").value || today(), event: $("u-ev").value, task: $("u-task").value, cat: $("u-cat").value,
+      attachments: att.map(({key, name, type, size}) => ({key, name, type, size}))};
+    saved = true;
+    if (it) nd.editedAt = Math.floor(Date.now() / 1000); else nd.created = Date.now();
+    closeModal(); save("updates", it ? it.id : newId("u"), nd);
+  };
+  if (it) $("u-del").onclick = () => { if (confirm("Delete this update? This can't be undone.")){ closeModal(); remove("updates", it.id, "update"); } };
+}
+
+/* ---------------- generic form modal ---------------- */
+const FORMS = {
+  events: {title: "event", fields: [["date","Date","text"],["name","Event","text"],["where","Where","text"],["guests","Guests","text"],["notes","Notes","textarea",1]]},
+  timeline: {title: "wedding-day step", fields: [["time","Time","text"],["text","What happens","textarea",1]]},
+  vendors: {title: "vendor", fields: [["role","Vendor type","text"],["name","Vendor name","text"],["contact","Contact","text"],["quote","Quote","text"],["cat","Budget category","cat"],["status","Status","select",0,VENDOR_STATUS],["checklist","To confirm (one per line)","lines",1],["notes","Notes","textarea",1]]},
+  stays: {title: "home", fields: [["name","Listing","text",1],["status","Status","select",0,["Booked","Shortlisted","Not chosen"]],["area","Area","text"],["dates","Dates","text"],["total","Total (USD)","number"],["sleeps","Sleeps","text"],["rooms","Bedrooms / beds / baths","text"],["rating","Rating","text"],["paymentDue","Payment due","date"],["cancelBy","Free cancellation before","date"],["highlights","Highlights","textarea",1]]},
+  venues: {title: "venue", fields: [["name","Venue","text",1],["kind","Type","select",0,["Temple","Hall"]],["rank","Rank","text"],["location","Location","text",1],["contact","Contact","text"],["status","Status","select",0,VENUE_STATUS],["price","Starting price (USD)","text"],["capacity","Capacity","text"],["why","Why it fits","textarea",1],["watch","Watch-outs","textarea",1],["notes","Notes","textarea",1]]},
+  tasks: {title: "task", fields: [["text","Task","textarea",1],["assignee","Assigned to","select",0,["Unassigned","Sandeep","Akhila","Both"]],["due","Due date","date"],["when","When (optional label, like “Mid-Oct”)","text"],["done","Done","check"],["notes","Notes","textarea",1]]},
+  categories: {title: "category", fields: [["name","Name","text",1],["budget","Budget (USD)","number"],["desc","What it covers","textarea",1]]}
+};
+function openModal(html){ if (onModalClose){ const f = onModalClose; onModalClose = null; f(); } $("modalBox").innerHTML = html; $("modal").hidden = false; const f = $("modalBox").querySelector("input,select,textarea"); if (f) f.focus(); }
+let onModalClose = null;
+function closeModal(){ const f = onModalClose; onModalClose = null; $("modal").hidden = true; $("modalBox").innerHTML = ""; if (f) f(); }
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").hidden) closeModal(); });
+function fieldHTML([k, label, type, full, opts], v, scope){
+  const id = "f-" + k, cls = full ? "field full" : "field";
+  if (type === "textarea") return `<div class="${cls}"><label for="${id}">${label}</label><textarea id="${id}">${esc(v)}</textarea></div>`;
+  if (type === "lines") return `<div class="${cls}"><label for="${id}">${label}</label><textarea id="${id}" style="min-height:110px">${esc((v || []).map(x => x.t).join("\n"))}</textarea></div>`;
+  if (type === "select") return `<div class="${cls}"><label for="${id}">${label}</label><select id="${id}">${opts.map(o => `<option ${o === v ? "selected" : ""}>${o}</option>`).join("")}</select></div>`;
+  if (type === "cat") return `<div class="${cls}"><label for="${id}">${label}</label><select id="${id}"><option value="">None</option>${catsOf("wedding").map(c => `<option value="${c.id}" ${c.id === v ? "selected" : ""}>${esc(c.data.name)}</option>`).join("")}</select></div>`;
+  if (type === "check") return `<div class="${cls}"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="${id}" ${v ? "checked" : ""}> ${label}</label></div>`;
+  return `<div class="${cls}"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${type === "number" ? 'step="0.01" min="0"' : ""} value="${esc(v ?? "")}"></div>`;
+}
+function readFields(fields, old){
+  const d = {...old};
+  fields.forEach(([k, , type]) => { const el = $("f-" + k); if (!el) return;
+    if (type === "number") d[k] = el.value === "" ? 0 : Math.round(+el.value * 100) / 100;
+    else if (type === "check") d[k] = el.checked;
+    else if (type === "lines"){ const prev = old[k] || []; d[k] = el.value.split("\n").map(s => s.trim()).filter(Boolean).map(t => ({t, done: !!(prev.find(x => x.t === t) || {}).done})); }
+    else d[k] = el.value.trim(); });
+  return d;
+}
+function openForm(col, id, preset){
+  const cfg = FORMS[col], it = id ? P[col].find(x => x.id === id) : null, data = it ? it.data : (preset || {});
+  const isCat = col === "categories", catInUse = isCat && it && P.expenses.some(x => x.data.cat === it.id);
+  openModal(`<h3 id="mTitle">${it ? "Edit " : "Add "}${cfg.title}</h3>${it ? `<div class="stamp">${stamp(it)}</div>` : ""}
+    <div class="fgrid">${cfg.fields.map(f => fieldHTML(f, data[f[0]])).join("")}</div>
+    <p class="msg" id="fMsg" hidden></p>
+    <div class="foot"><div class="grp">${it ? `<button class="btn danger" id="fDel" ${catInUse ? 'title="Move or delete its expenses first"' : ""}>Delete</button>` : ""}</div>
+      <div class="grp"><button class="btn" id="fCancel">Cancel</button><button class="btn primary" id="fSave">Save</button></div></div>`);
+  $("fCancel").onclick = closeModal;
+  $("fSave").onclick = () => {
+    const d = readFields(cfg.fields, data);
+    const need = {events: "name", timeline: "text", vendors: "role", stays: "name", venues: "name", tasks: "text", categories: "name"}[col];
+    if (!d[need]){ $("fMsg").textContent = "Please fill in the " + cfg.fields.find(f => f[0] === need)[1].toLowerCase() + "."; $("fMsg").hidden = false; return; }
+    if (!it) d.order = Math.max(-1, ...P[col].map(x => x.data.order ?? 0)) + 1;
+    closeModal(); save(col, it ? it.id : newId(col.slice(0, 3)), d);
+  };
+  if (it) $("fDel").onclick = () => {
+    if (catInUse){ $("fMsg").textContent = "This category still has expenses. Move them to another category or delete them first."; $("fMsg").hidden = false; return; }
+    if (!confirm(`Delete this ${cfg.title}? This can't be undone.`)) return;
+    closeModal(); remove(col, it.id, cfg.title);
+  };
+}
+
+/* ---------------- expense modal with payment history ---------------- */
+function openExpense(id, scope){
+  const it = id ? P.expenses.find(x => x.id === id) : null;
+  scope = it ? it.data.scope : scope;
+  const d = it ? JSON.parse(JSON.stringify(it.data)) : {scope, cat: (bFilters[scope] || {}).cat || (catsOf(scope)[0] || {}).id || "", name: "", vendor: "", event: "", amount: "", currency: "USD", status: "Estimate", due: "", cancelBy: "", notes: "", payments: []};
+  const cats = catsOf(scope);
+  const draw = () => {
+    const paid = (d.payments || []).reduce((s, p) => s + (+p.amount || 0), 0), amt = +d.amount || 0, cur = d.currency;
+    const show = n => cur === "INR" ? `${inr(n)} (${money(toUSD(n, "INR"))})` : money2(n);
+    openModal(`<h3 id="mTitle">${it ? "Edit expense" : "Add an expense"}</h3><div class="small muted">${scope === "wedding" ? "Wedding budget" : scope + "'s budget"}${it ? " · " + stamp(it) : ""}</div>
+      <div class="fgrid">
+        <div class="field full"><label for="x-name">Item</label><input id="x-name" value="${esc(d.name)}" placeholder="Florist"></div>
+        <div class="field"><label for="x-cat">Category</label><select id="x-cat">${cats.map(c => `<option value="${c.id}" ${c.id === d.cat ? "selected" : ""}>${esc(c.data.name)}</option>`).join("")}</select></div>
+        <div class="field"><label for="x-status">Status</label><select id="x-status">${STATUSES.map(s => `<option ${s === d.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+        <div class="field"><label for="x-amount">Amount (estimate or quote)</label><input id="x-amount" type="number" min="0" step="0.01" value="${esc(d.amount)}"></div>
+        <div class="field"><label for="x-cur">Currency</label><select id="x-cur"><option ${cur === "USD" ? "selected" : ""}>USD</option><option ${cur === "INR" ? "selected" : ""}>INR</option></select></div>
+        <div class="field"><label for="x-vendor">Vendor (optional)</label><input id="x-vendor" value="${esc(d.vendor)}"></div>
+        <div class="field"><label for="x-event">For (optional)</label><select id="x-event"><option value="">—</option>${FUNCTIONS.map(f => `<option ${f === d.event ? "selected" : ""}>${f}</option>`).join("")}</select></div>
+        <div class="field"><label for="x-due">Balance due by (optional)</label><input id="x-due" type="date" value="${esc(d.due)}"></div>
+        <div class="field"><label for="x-cancel">Free cancellation before (optional)</label><input id="x-cancel" type="date" value="${esc(d.cancelBy)}"></div>
+        <div class="field full"><label for="x-notes">Notes</label><textarea id="x-notes">${esc(d.notes)}</textarea></div>
+      </div>
+      ${cur === "INR" ? `<p class="small muted" style="margin:6px 0 0">Converted at ₹${rate()} = $1 (change the rate on the budget tab).</p>` : ""}
+      <div class="sect"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h3 style="font-size:18px">Payments</h3>
+        <span class="small num">${show(paid)} paid · <b>${show(Math.max(0, amt - paid))}</b> left</span></div>
+        ${(d.payments || []).length ? `<div class="small muted" style="display:grid;grid-template-columns:130px 105px 92px 1fr;gap:8px;padding-top:6px" class="hide-sm"><span>Date</span><span>Amount</span><span>Card ending</span><span>Note</span></div>` : ""}
+        <div id="pays">${(d.payments || []).map((p, i) => `<div class="pay"><input type="date" data-pd="${i}" value="${esc(p.date)}" aria-label="Payment date"><input type="number" min="0" step="0.01" data-pa="${i}" value="${esc(p.amount)}" aria-label="Amount"><input data-pc="${i}" value="${esc(p.card || "")}" inputmode="numeric" maxlength="4" placeholder="Card ····" aria-label="Last four digits of the card (optional)"><input class="pn" data-pn="${i}" value="${esc(p.note)}" placeholder="Deposit" aria-label="Note"><button class="btn link small" data-prm="${i}" aria-label="Remove payment">Remove</button></div>`).join("")
+          || `<div class="small muted" style="padding:6px 0">No payments yet.</div>`}</div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn small" id="payAdd">Add payment</button>${amt - paid > 0.004 ? `<button class="btn small" id="payRest">Pay the balance (${show(amt - paid)})</button>` : ""}</div></div>
+      <p class="msg" id="xMsg" hidden></p>
+      <div class="foot"><div class="grp">${it ? '<button class="btn danger" id="xDel">Delete expense</button>' : ""}</div>
+        <div class="grp"><button class="btn" id="xCancel">Cancel</button><button class="btn primary" id="xSave">${it ? "Save" : "Add expense"}</button></div></div>`);
+    const grab = () => {
+      d.name = $("x-name").value.trim(); d.cat = $("x-cat").value; d.status = $("x-status").value; d.amount = $("x-amount").value === "" ? "" : Math.round(+$("x-amount").value * 100) / 100;
+      d.currency = $("x-cur").value; d.vendor = $("x-vendor").value.trim(); d.event = $("x-event").value; d.due = $("x-due").value; d.cancelBy = $("x-cancel").value; d.notes = $("x-notes").value.trim();
+      document.querySelectorAll("[data-pd]").forEach(el => d.payments[+el.dataset.pd].date = el.value);
+      document.querySelectorAll("[data-pa]").forEach(el => d.payments[+el.dataset.pa].amount = el.value === "" ? "" : Math.round(+el.value * 100) / 100);
+      document.querySelectorAll("[data-pn]").forEach(el => d.payments[+el.dataset.pn].note = el.value.trim());
+      document.querySelectorAll("[data-pc]").forEach(el => d.payments[+el.dataset.pc].card = el.value.replace(/\D/g, "").slice(0, 4));
+    };
+    $("x-cur").onchange = () => { grab(); draw(); };
+    const lastCard = () => (d.payments.slice().reverse().find(x => x.card) || {}).card || "";
+    $("payAdd").onclick = () => { grab(); d.payments.push({date: today(), amount: "", card: lastCard(), note: d.payments.length ? "Balance" : "Deposit"}); draw(); document.querySelector(`[data-pa="${d.payments.length - 1}"]`).focus(); };
+    if ($("payRest")) $("payRest").onclick = () => { grab(); const p = d.payments.reduce((s, x) => s + (+x.amount || 0), 0); d.payments.push({date: today(), amount: Math.round(((+d.amount || 0) - p) * 100) / 100, card: lastCard(), note: "Balance"}); d.status = "Paid"; draw(); };
+    document.querySelectorAll("[data-prm]").forEach(b => b.onclick = () => { grab(); d.payments.splice(+b.dataset.prm, 1); draw(); });
+    $("xCancel").onclick = closeModal;
+    $("xSave").onclick = () => {
+      grab(); const m = $("xMsg");
+      if (!d.name){ m.textContent = "Please enter what the expense is for."; m.hidden = false; $("x-name").focus(); return; }
+      if (!d.cat){ m.textContent = "Please pick a category. Add one on the budget tab if you need to."; m.hidden = false; return; }
+      if (d.amount === "" || !(+d.amount >= 0)){ m.textContent = "Please enter an amount (your best estimate is fine)."; m.hidden = false; $("x-amount").focus(); return; }
+      if (d.payments.some(p => !p.date || !(+p.amount > 0))){ m.textContent = "Each payment needs a date and an amount."; m.hidden = false; return; }
+      if (d.payments.some(p => p.card && !/^\d{4}$/.test(p.card))){ m.textContent = "Card ending should be exactly 4 digits, or leave it empty."; m.hidden = false; return; }
+      d.payments = d.payments.map(p => ({date: p.date, amount: +p.amount, note: p.note || "", card: p.card || ""}));
+      if (!it) d.order = Math.max(-1, ...P.expenses.map(x => x.data.order ?? 0)) + 1;
+      closeModal(); save("expenses", it ? it.id : newId("e"), d);
+    };
+    if (it) $("xDel").onclick = () => { if (confirm(`Delete “${it.data.name}” and its payment history? This can't be undone.`)){ closeModal(); remove("expenses", it.id, it.data.name); } };
+  };
+  draw();
+}
+
+/* ---------------- small editors ---------------- */
+function openTextEditor(title, value, onSave, rows = 10, hint = ""){
+  openModal(`<h3 id="mTitle">${title}</h3>${hint ? `<p class="sub">${hint}</p>` : ""}<div class="field"><textarea id="t-val" style="min-height:${rows * 22}px">${esc(value)}</textarea></div>
+    <div class="foot"><span></span><div class="grp"><button class="btn" id="tCancel">Cancel</button><button class="btn primary" id="tSave">Save</button></div></div>`);
+  $("tCancel").onclick = closeModal; $("tSave").onclick = () => { const v = $("t-val").value; closeModal(); onSave(v); };
+}
+const saveSettings = patch => save("settings", "main", {...settings(), ...patch});
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-new-update],[data-edit-update],[data-goto-task],[data-goto-cat],[data-filter-ev],[data-uclear],[data-task-updates],[data-open-pw],[data-add-exp],[data-open-exp],[data-add-cat],[data-edit-cat],[data-add],[data-edit],[data-move],[data-tfilter],[data-tclear],[data-copy-email],[data-edit-email],[data-edit-questions],[data-edit-hostlist],[data-edit-assumptions]");
+  if (!t || $("appView").hidden) return;
+  const ds = t.dataset;
+  if (ds.openPw !== undefined) return openPasswords();
+  if (ds.newUpdate !== undefined) return openUpdate(null, {task: ds.newUpdate || ""});
+  if (ds.editUpdate) return openUpdate(ds.editUpdate);
+  if (ds.gotoTask){ TF.st = "all"; TF.due = ""; TF.who = ""; location.hash = "#tasks"; setTimeout(() => { const el = document.querySelector(`[data-task="${ds.gotoTask}"]`); if (el){ el.closest(".list-row").scrollIntoView({block: "center"}); el.closest(".list-row").style.background = "#FBF6EA"; } }, 60); return; }
+  if (ds.gotoCat){ const c = P.categories.find(x => x.id === ds.gotoCat); if (!c) return; (bFilters[c.data.scope] = bFilters[c.data.scope] || {q: "", cat: "", st: ""}).cat = c.id; location.hash = "#" + SCOPE_TAB[c.data.scope]; return; }
+  if (ds.filterEv){ Object.assign(UF, {q: "", cat: "", task: "", by: "", ev: ds.filterEv}); if (curTab() !== "updates") location.hash = "#updates"; else render(); return; }
+  if (ds.uclear !== undefined){ Object.assign(UF, {q: "", cat: "", task: "", ev: "", by: ""}); return render(); }
+  if (ds.taskUpdates){ Object.assign(UF, {q: "", cat: "", ev: "", by: "", task: ds.taskUpdates}); location.hash = "#updates"; return; }
+  if (ds.addExp) return openExpense(null, ds.addExp);
+  if (ds.openExp) return openExpense(ds.openExp);
+  if (ds.addCat) return openForm("categories", null, {scope: ds.addCat, budget: 0, name: "", desc: ""});
+  if (ds.editCat) return openForm("categories", ds.editCat);
+  if (ds.add) return openForm(ds.add, null, ds.add === "vendors" ? {status: "Not contacted", checklist: []} : ds.add === "stays" ? {status: "Shortlisted"} : ds.add === "venues" ? {kind: "Hall", status: "Not contacted"} : ds.add === "tasks" ? {assignee: "Unassigned"} : {});
+  if (ds.edit){ const [col, id] = ds.edit.split("|"); return openForm(col, id); }
+  if (ds.move){ const [col, id, dir] = ds.move.split("|"); const list = P[col].slice().sort(byOrder), i = list.findIndex(x => x.id === id), j = i + +dir;
+    if (j < 0 || j >= list.length) return; const a = list[i], b = list[j], oa = a.data.order ?? i, ob = b.data.order ?? j;
+    save(col, a.id, {...a.data, order: ob === oa ? j : ob}, true); save(col, b.id, {...b.data, order: ob === oa ? i : oa}, true); return; }
+  if (ds.tfilter){ TF.st = ds.tfilter; return render(); }
+  if (ds.tclear !== undefined){ TF.due = ""; TF.who = ""; return render(); }
+  if (ds.copyEmail !== undefined){ const s = settings(), txt = "Subject: " + s.inquirySubject + "\n\n" + s.inquiryEmail;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Email copied"), () => openTextEditor("Copy the email", txt, () => {}, 14, "Select all and copy.")); return; }
+  if (ds.editEmail !== undefined){ const s = settings(); return openTextEditor("Edit inquiry email", "Subject: " + s.inquirySubject + "\n\n" + s.inquiryEmail, v => {
+    const m = v.match(/^Subject:\s*(.*)\n+/); saveSettings(m ? {inquirySubject: m[1].trim(), inquiryEmail: v.slice(m[0].length)} : {inquiryEmail: v}); }, 16, "Keep “Subject:” on the first line."); }
+  if (ds.editQuestions !== undefined) return openTextEditor("Questions to ask each venue", (settings().venueQuestions || []).join("\n"), v => saveSettings({venueQuestions: v.split("\n").map(x => x.trim()).filter(Boolean)}), 8, "One question per line.");
+  if (ds.editHostlist !== undefined){ const prev = settings().hostChecklist || []; return openTextEditor("Questions for hosts", prev.map(x => x.t).join("\n"), v => saveSettings({hostChecklist: v.split("\n").map(x => x.trim()).filter(Boolean).map(t => ({t, done: !!(prev.find(p => p.t === t) || {}).done}))}), 8, "One per line. Ticks are kept for lines you don't change."); }
+  if (ds.editAssumptions !== undefined) return openTextEditor("Planning assumptions", settings().assumptions || "", v => saveSettings({assumptions: v.trim()}), 5);
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.openExp) openExpense(e.target.dataset.openExp); });
+document.addEventListener("change", e => {
+  const el = e.target, ds = el.dataset || {};
+  if (ds.task){ const it = P.tasks.find(x => x.id === ds.task); if (it) save("tasks", it.id, {...it.data, done: el.checked}, true); toast(el.checked ? "Marked done" : "Moved back to to-do"); return; }
+  if (ds.vstatus){ const it = P.vendors.find(x => x.id === ds.vstatus); return save("vendors", it.id, {...it.data, status: el.value}); }
+  if (ds.vcheck){ const [id, i] = ds.vcheck.split("|"), it = P.vendors.find(x => x.id === id); const cl = it.data.checklist.map((x, k) => k === +i ? {...x, done: el.checked} : x); return save("vendors", id, {...it.data, checklist: cl}, true); }
+  if (ds.sstatus){ const it = P.stays.find(x => x.id === ds.sstatus); return save("stays", it.id, {...it.data, status: el.value}); }
+  if (ds.venstatus){ const it = P.venues.find(x => x.id === ds.venstatus); return save("venues", it.id, {...it.data, status: el.value}); }
+  if (ds.hcheck !== undefined){ const hc = (settings().hostChecklist || []).map((x, k) => k === +ds.hcheck ? {...x, done: el.checked} : x); return saveSettings({hostChecklist: hc}); }
+  if (ds.catbudget){ const it = P.categories.find(x => x.id === ds.catbudget); const v = Math.max(0, Math.round((+el.value || 0) * 100) / 100); if (v !== +it.data.budget) save("categories", it.id, {...it.data, budget: v}); return; }
+  if (ds.budget){ const v = Math.max(0, Math.round(+el.value || 0)); if (ds.budget === "wedding") saveSettings({weddingBudget: v}); else saveSettings({personal: {...(settings().personal || {}), [ds.budget]: v}}); return; }
+  if (ds.rate !== undefined){ const v = +el.value; if (v > 0) saveSettings({rate: Math.round(v * 100) / 100}); else render(); return; }
+});
+document.addEventListener("input", e => { const ds = e.target.dataset || {}; if (ds.bf){ bFilters[ds.scope][ds.bf] = e.target.value; render(); } if (ds.tf){ TF[ds.tf] = e.target.value; render(); } if (ds.uf){ UF[ds.uf] = e.target.value; render(); } });
+
+/* ---------------- passwords ---------------- */
+function openPasswords(){
+  const other = OTHER(who), otherSet = accounts[other];
+  openModal(`<h3 id="mTitle">Passwords</h3><p class="sub">You're signed in as ${who}. Each of you has your own password, and the page records changes under the name of whoever signed in.</p>
+    <div class="sect"><h3 style="font-size:18px">Change your password</h3>
+      <div class="fgrid"><div class="field full"><label for="p-cur">Your current password</label><input id="p-cur" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="p-new">New password</label><input id="p-new" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="p-new2">Type it again</label><input id="p-new2" type="password" autocomplete="new-password"></div></div>
+      <p class="msg" id="p-msg" hidden></p><div class="foot"><span></span><button class="btn primary" id="p-save">Change my password</button></div></div>
+    <div class="sect"><h3 style="font-size:18px">${otherSet ? "Reset" : "Set up"} ${other}'s password</h3>
+      <p class="sub">${otherSet ? `If ${other} forgets it. ${other} will be signed out everywhere and use the new one.` : `${other} doesn't have one yet. Set a starting password and share it with ${other}, who can change it after signing in.`}</p>
+      <div class="fgrid"><div class="field full"><label for="o-cur">Your own password, to confirm</label><input id="o-cur" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="o-new">${other}'s new password</label><input id="o-new" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="o-new2">Type it again</label><input id="o-new2" type="password" autocomplete="new-password"></div></div>
+      <p class="msg" id="o-msg" hidden></p><div class="foot"><span></span><button class="btn" id="o-save">Save ${other}'s password</button></div></div>
+    <div class="foot"><span></span><button class="btn" id="p-close">Close</button></div>`);
+  $("p-close").onclick = closeModal;
+  const fail = (id, m) => { $(id).textContent = m; $(id).hidden = false; };
+  $("p-save").onclick = async () => {
+    $("p-msg").hidden = true;
+    if ($("p-new").value.length < 8) return fail("p-msg", "Use at least 8 characters.");
+    if ($("p-new").value !== $("p-new2").value) return fail("p-msg", "The two new passwords don't match.");
+    try { const r = await api("/admin/password", {current: $("p-cur").value, new: $("p-new").value}); token = r.token; store.set("gl_token", token); closeModal(); toast("Your password is changed. Other devices will need the new one."); }
+    catch(e){ if (e.message !== "auth") fail("p-msg", e.message); }
+  };
+  $("o-save").onclick = async () => {
+    $("o-msg").hidden = true;
+    if ($("o-new").value.length < 8) return fail("o-msg", "Use at least 8 characters.");
+    if ($("o-new").value !== $("o-new2").value) return fail("o-msg", "The two passwords don't match.");
+    try { await api("/admin/users/set", {user: other, current: $("o-cur").value, new: $("o-new").value}); accounts[other] = true; closeModal(); render(); toast(other + "'s password is saved. Share it with " + other + " privately."); }
+    catch(e){ if (e.message !== "auth") fail("o-msg", e.message); }
+  };
+}
+$("pwBtn").addEventListener("click", openPasswords);
+
+/* ---------------- Excel export ---------------- */
+$("xlsxBtn").addEventListener("click", () => {
+  if (typeof XLSX === "undefined"){ toast("The spreadsheet tool didn't load. Reload the page and try again."); return; }
+  const wb = XLSX.utils.book_new(), add = (name, rows, cols) => { const ws = XLSX.utils.aoa_to_sheet(rows); if (cols) ws["!cols"] = cols.map(w => ({wch: w})); XLSX.utils.book_append_sheet(wb, ws, name); };
+  const sum = [["Budget","Total budget (USD)","Planned (USD)","Paid (USD)","Left to plan (USD)"]];
+  ["wedding","Sandeep","Akhila"].forEach(s => { const t = totals(s); sum.push([s === "wedding" ? "Wedding" : s, t.budget, +t.planned.toFixed(2), +t.paid.toFixed(2), +t.left.toFixed(2)]); });
+  sum.push([], ["Exchange rate", "₹" + rate() + " = $1"]);
+  add("Summary", sum, [16, 18, 16, 14, 18]);
+  ["wedding","Sandeep","Akhila"].forEach(s => {
+    const rows = [["Category","Category budget (USD)","Expense","Vendor","For","Status","Amount","Currency","Amount (USD)","Paid (USD)","Balance (USD)","Due","Free cancellation before","Notes","Last changed by"]];
+    catsOf(s).forEach(c => { const ex = P.expenses.filter(x => x.data.cat === c.id).sort(byOrder);
+      if (!ex.length) rows.push([c.data.name, +c.data.budget || 0]);
+      ex.forEach(x => { const d = x.data; rows.push([c.data.name, +c.data.budget || 0, d.name, d.vendor, d.event, d.status, +d.amount || 0, d.currency, +expUSD(x).toFixed(2), +paidUSD(x).toFixed(2), +(expUSD(x) - paidUSD(x)).toFixed(2), d.due, d.cancelBy, d.notes, x.by || ""]); }); });
+    add(s === "wedding" ? "Wedding budget" : s + "'s budget", rows, [24,14,30,16,14,10,12,9,12,11,12,11,12,40,12]);
+  });
+  const pays = [["Budget","Expense","Payment date","Amount","Currency","Amount (USD)","Card ending","Note"]];
+  P.expenses.forEach(x => (x.data.payments || []).forEach(p => pays.push([x.data.scope === "wedding" ? "Wedding" : x.data.scope, x.data.name, p.date, p.amount, x.data.currency, +toUSD(p.amount, x.data.currency).toFixed(2), p.card ? "•••• " + p.card : "", p.note])));
+  add("Payments", pays, [10, 30, 12, 12, 9, 12, 12, 24]);
+  add("Updates", [["Date","Posted by","Update","Task","Category","Function","Attachments"], ...sortedUpdates().map(u => { const t = P.tasks.find(x => x.id === u.data.task), c = P.categories.find(x => x.id === u.data.cat);
+    return [u.data.date, u.by, u.data.text, t ? t.data.text : "", c ? SCOPE_LABEL[c.data.scope] + " › " + c.data.name : "", u.data.event, (u.data.attachments || []).map(a => a.name).join("; ")]; })], [12, 10, 70, 40, 34, 20, 40]);
+  add("Tasks", [["Task","Assigned to","Due","When","Done","Notes"], ...P.tasks.slice().sort(byOrder).map(t => [t.data.text, assigneeOf(t) || "Unassigned", t.data.due, t.data.when, t.data.done ? "Yes" : "", t.data.notes])], [60, 16, 12, 14, 6, 40]);
+  add("Vendors", [["Vendor","Name","Status","Contact","Quote","Confirmed","Notes"], ...P.vendors.slice().sort(byOrder).map(v => [v.data.role, v.data.name, v.data.status, v.data.contact, v.data.quote, (v.data.checklist || []).filter(x => x.done).map(x => x.t).join("; "), v.data.notes])], [16, 20, 14, 24, 14, 50, 30]);
+  add("Venues", [["Type","Rank","Venue","Location","Contact","Starting price","Capacity","Status","Notes"], ...P.venues.slice().sort(byOrder).map(v => [v.data.kind, v.data.rank, v.data.name, v.data.location, v.data.contact, v.data.price, v.data.capacity, v.data.status, v.data.notes])], [8, 7, 34, 34, 28, 22, 12, 14, 30]);
+  add("Schedule", [["Date","Event","Where","Guests","Notes"], ...P.events.slice().sort(byOrder).map(v => [v.data.date, v.data.name, v.data.where, v.data.guests, v.data.notes]), [], ["Wedding day","What happens"], ...P.timeline.slice().sort(byOrder).map(v => [v.data.time, v.data.text])], [20, 50, 16, 10, 30]);
+  XLSX.writeFile(wb, "Sandeep-Akhila-Wedding-Plan-" + today() + ".xlsx");
+});
+
+/* ---------------- Guests (the guest list, inside the admin page) ---------------- */
+const SITE = "https://akhila-sandeep.com/";
+const GEV = ["haldi","pellikuthuru","mehandi","upanayanam","wedding","vratham"];
+const GLABEL = {haldi:"Haldi", pellikuthuru:"Pellikuthuru & Pellikoduku", mehandi:"Mehandi", upanayanam:"Upanayanam", wedding:"Wedding", vratham:"Satyanarayana Vratham"};
+const GSHORT = {haldi:"Haldi", pellikuthuru:"Pellikuthuru", mehandi:"Mehandi", upanayanam:"Upanayanam", wedding:"Wedding", vratham:"Vratham"};
+const GSIDES = ["Pelli Koduku side", "Pelli Koothuru side"];
+const GGROUPS = ["Immediate family", "Relatives", "Family friends", "Friends", "Work", "Neighbours"];
+const SIDE_ALIASES = {"pelli koduku side":"Pelli Koduku side","pelli koduku":"Pelli Koduku side","pellikoduku":"Pelli Koduku side","groom's side":"Pelli Koduku side","grooms side":"Pelli Koduku side","groom":"Pelli Koduku side",
+  "pelli koothuru side":"Pelli Koothuru side","pelli koothuru":"Pelli Koothuru side","pellikuthuru":"Pelli Koothuru side","pelli kuthuru":"Pelli Koothuru side","bride's side":"Pelli Koothuru side","brides side":"Pelli Koothuru side","bride":"Pelli Koothuru side"};
+const normSide = v => SIDE_ALIASES[String(v || "").trim().replace(/\s+/g, " ").toLowerCase()] || "";
+const nkey = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const gDate = t => t ? new Date(t * 1000).toLocaleDateString(undefined, {month: "short", day: "numeric"}) : "";
+const gStatus = g => !g.rsvp ? (g.sent ? "wait" : "notsent") : (g.rsvp.attending ? "ok" : "no");
+const people = (a, k) => [a ? a + (a === 1 ? " adult" : " adults") : "", k ? k + (k === 1 ? " child" : " children") : ""].filter(Boolean).join(", ") || "0";
+const gLink = g => SITE + "?g=" + g.token;
+const fam = n => n === 1 ? "family" : "families";
+const byName = r => r && r.by && r.by !== "guest" ? (r.by === "couple" || r.by === who ? "you" : r.by) : "";
+const GF = {q: "", st: "", side: "", ev: ""};
+const GSEL = new Set();
+let GUESTS = [], guestsLoaded = false;
+
+function computeGuestStats(){
+  const act = GUESTS.filter(g => !g.archived), ok = act.filter(g => g.rsvp && g.rsvp.attending);
+  guestStats = {families: act.length, sent: act.filter(g => g.sent || g.rsvp).length, replied: act.filter(g => g.rsvp).length,
+    coming: ok.reduce((s, g) => s + (g.rsvp.adults || 0) + (g.rsvp.kids || 0), 0), comingFamilies: ok.length,
+    declined: act.filter(g => g.rsvp && !g.rsvp.attending).length,
+    byEvent: GEV.map(e => ({e, inv: act.filter(g => g.events.includes(e)).length,
+      people: ok.filter(g => g.rsvp.events.includes(e)).reduce((s, g) => s + g.rsvp.adults + g.rsvp.kids, 0)}))};
+}
+async function loadGuests(){
+  try { const r = await api("/admin/guests"); GUESTS = r.guests || []; guestsLoaded = true; computeGuestStats(); }
+  catch(e){ if (!guestsLoaded) guestStats = null; }
+}
+function gMerge(list){ list.forEach(g => { const i = GUESTS.findIndex(x => x.token === g.token); if (i >= 0) GUESTS[i] = g; else GUESTS.push(g); }); computeGuestStats(); render(); }
+
+function renderGuests(){
+  const head = `<div class="head"><div><h2>Guests</h2><p class="sub">Invitations, personal links and replies. Each family's link shows only the functions you mark for them.</p></div></div>`;
+  if (!guestsLoaded) return `<div class="gl">${head}<div class="empty">The guest list couldn't be loaded. <button class="btn small" data-gl="refresh">Try again</button></div></div>`;
+  const act = GUESTS.filter(g => !g.archived), arch = GUESTS.filter(g => g.archived);
+  const n = s => act.filter(g => gStatus(g) === s).length;
+  const ok = act.filter(g => gStatus(g) === "ok"), sent = act.length - n("notsent"), pct = act.length ? Math.round(sent / act.length * 100) : 0;
+  const stats = `<section class="gl-stats" aria-label="Summary">
+    <div class="stat"><div class="k">Invitations</div><div class="v">${act.length}</div><div class="d">families · ${sent} sent</div><div class="gl-meter"><i style="width:${pct}%"></i></div></div>
+    <div class="stat"><div class="k">Not sent yet</div><div class="v">${n("notsent")}</div><div class="d">${fam(n("notsent"))}</div></div>
+    <div class="stat"><div class="k">Awaiting reply</div><div class="v">${n("wait")}</div><div class="d">${fam(n("wait"))}</div></div>
+    <div class="stat"><div class="k">Coming</div><div class="v">${ok.reduce((s, g) => s + g.rsvp.adults + g.rsvp.kids, 0)}</div><div class="d">people from ${ok.length} ${fam(ok.length)}</div></div>
+    <div class="stat"><div class="k">Can't make it</div><div class="v">${n("no")}</div><div class="d">${fam(n("no"))}</div></div></section>`;
+  const byEv = `<section class="panel"><div class="panel-h"><div><h3>By function</h3><p class="sub">Families invited come from your guest list. Adults and children come from the replies families send.</p></div>
+    <div class="grp" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" data-gl="upload">Upload guest list</button><button class="btn small" data-gl="xlsx">Download list</button><a class="btn small" href="/Sandeep-Akhila-Guest-List.xlsx" download>Blank template</a></div></div>
+    <div class="scroll"><table class="ev-table"><thead><tr><th>Function</th><th class="n">Families invited</th><th class="n">Confirmed adults</th><th class="n">Confirmed children</th><th class="n">Confirmed total</th><th class="n">Awaiting reply</th><th class="n">Not sent yet</th></tr></thead><tbody>
+    ${GEV.map(e => { const inv = act.filter(g => g.events.includes(e)), conf = inv.filter(g => g.rsvp && g.rsvp.attending && g.rsvp.events.includes(e));
+      const ca = conf.reduce((s, g) => s + g.rsvp.adults, 0), ck = conf.reduce((s, g) => s + g.rsvp.kids, 0);
+      return `<tr class="${e === "wedding" ? "main" : ""}"><td>${GLABEL[e]}</td><td class="n">${inv.length}</td><td class="n">${ca}</td><td class="n">${ck}</td><td class="n big">${ca + ck}</td><td class="n">${inv.filter(g => gStatus(g) === "wait").length}</td><td class="n">${inv.filter(g => gStatus(g) === "notsent").length}</td></tr>`; }).join("")}
+    </tbody></table></div></section>`;
+  const q = GF.q.trim().toLowerCase();
+  const list = act.filter(g => (!GF.st || gStatus(g) === GF.st) && (!GF.side || g.side === GF.side) && (!GF.ev || g.events.includes(GF.ev))
+    && (!q || [g.name, g.group, g.side, g.notes, g.phone, g.rsvp && g.rsvp.note].join(" ").toLowerCase().includes(q)));
+  [...GSEL].forEach(t => { if (!act.some(g => g.token === t)) GSEL.delete(t); });
+  const allSel = list.length && list.every(g => GSEL.has(g.token));
+  const rows = list.map(g => {
+    const st = gStatus(g), pill = {ok: "Coming", no: "Can't make it", wait: "Awaiting reply", notsent: "Not sent yet"}[st];
+    const coming = g.rsvp && g.rsvp.attending
+      ? `${people(g.rsvp.adults, g.rsvp.kids)}<div class="tags" style="margin-top:4px">${g.events.map(e => `<span class="tag ${g.rsvp.events.includes(e) ? "" : "off"}">${GSHORT[e]}</span>`).join("")}</div>`
+      : (g.rsvp ? "—" : "");
+    const sub = st === "notsent" ? `<div class="sentline"><button class="btn small" data-gl="sent" data-tok="${g.token}" type="button">Mark as sent</button></div>`
+      : st === "wait" ? `<div class="g-meta">Sent ${gDate(g.sentAt)}</div>` : `<div class="g-meta">Replied ${gDate(g.rsvp.at)}${byName(g.rsvp) ? " · by " + esc(byName(g.rsvp)) : ""}</div>`;
+    return `<tr>
+      <td class="c-sel"><input type="checkbox" data-gsel="${g.token}" aria-label="Select ${esc(g.name)}" ${GSEL.has(g.token) ? "checked" : ""}></td>
+      <td class="c-name"><div class="g-name">${esc(g.name)}</div><div class="g-meta">${esc([g.side, g.group].filter(Boolean).join(" · "))}${g.phone ? " · " + esc(g.phone) : ""}</div></td>
+      <td class="c-events"><div class="tags">${g.events.map(e => `<span class="tag">${GSHORT[e]}</span>`).join("") || '<span class="g-meta">No functions marked</span>'}</div></td>
+      <td class="c-status"><span class="pill ${st}">${pill}</span>${sub}</td>
+      <td class="c-coming">${coming}</td>
+      ${devCell(g)}
+      <td class="c-note">${g.rsvp && g.rsvp.note ? `<div class="note">“${esc(g.rsvp.note)}”</div>` : ""}${g.notes ? `<div class="note mine">${esc(g.notes)}</div>` : ""}</td>
+      <td class="c-link"><div class="linkcell"><button class="btn small" data-gl="copy" data-tok="${g.token}" type="button">Copy link</button><a class="btn small" target="_blank" rel="noopener" href="${waHref(g)}">WhatsApp</a><button class="btn small" data-gl="edit" data-tok="${g.token}" type="button">Edit</button></div></td>
+    </tr>`; }).join("");
+  const families = `<section class="panel"><div class="panel-h"><div><h3>Families</h3><p class="sub">Tick families to mark several as sent or archive them together.</p></div>
+    <div class="grp" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small primary" data-gl="add">Add a family</button><button class="btn small" data-gl="refresh">Refresh</button></div></div>
+    <div class="filters">
+      <input type="search" id="gf-q" data-gf="q" placeholder="Search names, groups or notes" aria-label="Search families" value="${esc(GF.q)}">
+      <select id="gf-st" data-gf="st" aria-label="Status"><option value="">Every status</option>${[["notsent","Not sent yet"],["wait","Awaiting reply"],["ok","Coming"],["no","Can't make it"]].map(([v, l]) => `<option value="${v}" ${GF.st === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <select id="gf-side" data-gf="side" aria-label="Side"><option value="">Both sides</option>${GSIDES.map(s => `<option ${GF.side === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+      <select id="gf-ev" data-gf="ev" aria-label="Function"><option value="">All functions</option>${GEV.map(e => `<option value="${e}" ${GF.ev === e ? "selected" : ""}>${GLABEL[e]}</option>`).join("")}</select>
+    </div>
+    ${GSEL.size ? `<div class="bulk"><b>${GSEL.size} ${GSEL.size === 1 ? "family" : "families"} selected</b><button class="btn small primary" type="button" data-gl="bulk-sent">Mark as sent</button><button class="btn small" type="button" data-gl="bulk-arch">Archive</button><button class="btn small" type="button" data-gl="bulk-clear">Clear selection</button></div>` : ""}
+    ${act.length ? `<p class="count">Showing ${list.length} of ${act.length} families</p>` : ""}
+    <div class="scroll"><table class="guests">${!act.length
+      ? `<tbody><tr><td class="empty"><b>No families yet</b>Choose “Add a family”, or fill in the Excel template and choose “Upload guest list”. Each family gets a personal invitation link.</td></tr></tbody>`
+      : `<thead><tr><th class="c-sel"><input type="checkbox" id="gf-all" data-gsel-all aria-label="Select all shown" ${allSel ? "checked" : ""}></th><th>Family</th><th>Invited to</th><th>Status</th><th>Coming</th><th>Devices</th><th>Notes</th><th>Invitation link</th></tr></thead><tbody>${rows || `<tr><td colspan="8" class="empty">No families match these filters.</td></tr>`}</tbody>`}</table></div></section>`;
+  const archived = arch.length ? `<section class="panel arch-panel"><div class="panel-h"><div><h3>Archived (${arch.length})</h3><p class="sub">Not counted anywhere above, and their invitation links are switched off. Unarchive to bring a family back with their reply.</p></div></div>
+    <div class="scroll"><table class="guests"><thead><tr><th>Family</th><th>Invited to</th><th>Reply</th><th></th></tr></thead><tbody>
+    ${arch.map(g => { const r = g.rsvp, reply = !r ? (g.sent ? "Sent, no reply" : "Not sent") : (r.attending ? "Was coming: " + people(r.adults, r.kids) : "Couldn't make it");
+      return `<tr><td class="c-name"><div class="g-name">${esc(g.name)}</div><div class="g-meta">${esc([g.side, g.group].filter(Boolean).join(" · "))}</div></td>
+      <td class="c-events"><div class="tags">${g.events.map(e => `<span class="tag">${GSHORT[e]}</span>`).join("")}</div></td>
+      <td class="c-coming">${reply}</td>
+      <td class="c-link"><div class="linkcell"><button class="btn small primary" data-gl="unarch" data-tok="${g.token}" type="button">Unarchive</button><button class="btn small" data-gl="edit" data-tok="${g.token}" type="button">Edit</button><button class="btn small danger" data-gl="del" data-tok="${g.token}" type="button">Delete</button></div></td></tr>`; }).join("")}
+    </tbody></table></div></section>` : "";
+  return `<div class="gl">${head}${stats}${byEv}${families}${archived}</div>`;
+}
+
+function waHref(g){
+  const digits = (g.phone || "").replace(/\D/g, "");
+  const msg = `Namaste ${g.name},\n\nWith the blessings of our elders, we joyfully invite you to our wedding in Phoenix on Wednesday, 24 March 2027.\n\nYour personal invitation, with the functions and RSVP:\n${gLink(g)}\n\nWith love,\nSandeep & Akhila`;
+  return "https://wa.me/" + digits + "?text=" + encodeURIComponent(msg);
+}
+async function markSent(tokens, sent = true){
+  try { const r = await api("/admin/sent", {tokens, sent}); gMerge(r.guests); toast(sent ? (tokens.length === 1 ? "Marked as sent" : tokens.length + " marked as sent") : "Marked as not sent"); return r.guests; }
+  catch(e){ if (e.message !== "auth") toast(e.message); }
+}
+async function setArchived(tokens, archived){
+  try { const r = await api("/admin/archive", {tokens, archived}); tokens.forEach(t => GSEL.delete(t)); gMerge(r.guests);
+    toast(archived ? (tokens.length === 1 ? "Moved " + r.guests[0].name + " to Archived" : tokens.length + " families archived") : "Brought " + r.guests[0].name + " back to the list"); return r.guests; }
+  catch(e){ if (e.message !== "auth") toast(e.message); }
+}
+async function deleteFamily(g){
+  if (!confirm(`Delete ${g.name} permanently?\n\nTheir invitation link stops working and their reply is deleted. This can't be undone.`)) return false;
+  try { await api("/admin/delete", {token: g.token}); GUESTS = GUESTS.filter(x => x.token !== g.token); GSEL.delete(g.token); computeGuestStats(); render(); toast("Deleted " + g.name); return true; }
+  catch(e){ if (e.message !== "auth") toast(e.message); return false; }
+}
+
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.gf; if (k){ GF[k] = e.target.value; render(); } });
+document.addEventListener("change", e => {
+  if (e.target.dataset.gselAll !== undefined){ const on = e.target.checked; document.querySelectorAll("[data-gsel]").forEach(c => on ? GSEL.add(c.dataset.gsel) : GSEL.delete(c.dataset.gsel)); render(); return; }
+  if (e.target.dataset.gsel){ e.target.checked ? GSEL.add(e.target.dataset.gsel) : GSEL.delete(e.target.dataset.gsel); render(); }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-gl]"); if (!b || $("appView").hidden) return;
+  const act = b.dataset.gl, g = b.dataset.tok ? GUESTS.find(x => x.token === b.dataset.tok) : null;
+  if (act === "add") return openGuest(null);
+  if (act === "refresh"){ b.disabled = true; return loadGuests().then(() => { render(); toast(guestsLoaded ? "Guest list is up to date" : "The guest list couldn't be loaded. Try again."); }).finally(() => { b.disabled = false; }); }
+  if (act === "upload") return openUpload();
+  if (act === "xlsx") return exportGuests();
+  if (act === "edit" && g) return openGuest(g);
+  if (act === "sent" && g) return markSent([g.token]);
+  if (act === "unarch" && g) return setArchived([g.token], false);
+  if (act === "del" && g) return deleteFamily(g);
+  if (act === "bulk-sent") return markSent([...GSEL], true).then(r => { if (r){ GSEL.clear(); render(); } });
+  if (act === "bulk-arch"){ if (confirm(`Archive ${GSEL.size} ${fam(GSEL.size)}? Their links switch off until you unarchive them.`)) setArchived([...GSEL], true); return; }
+  if (act === "bulk-clear"){ GSEL.clear(); return render(); }
+  if (act === "copy" && g){
+    const url = gLink(g), done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy link", 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => prompt("Copy this link:", url)); else prompt("Copy this link:", url);
+  }
+});
+
+/* guest list Excel (same columns as the template, so it can be edited and uploaded again) */
+function exportGuests(){
+  if (typeof XLSX === "undefined"){ toast("The spreadsheet tool didn't load. Reload the page and try again."); return; }
+  const act = GUESTS.filter(g => !g.archived);
+  const head = ["Invite name","Side","Group","WhatsApp number (optional)", ...GEV.map(e => GLABEL[e]), "Notes"];
+  const list = [head, ...act.map(g => [g.name, g.side, g.group, g.phone, ...GEV.map(e => g.events.includes(e) ? "Y" : "N"), g.notes])];
+  const rhead = ["Invite name","Side","Invitation","Reply","Coming adults","Coming children", ...GEV.map(e => GLABEL[e]), "Their message","Replied on","Recorded by","Invitation link"];
+  const replies = [rhead, ...act.map(g => { const r = g.rsvp;
+    return [g.name, g.side, g.sent ? "Sent " + (g.sentAt ? new Date(g.sentAt * 1000).toLocaleDateString() : "") : "Not sent", !r ? (g.sent ? "Awaiting" : "") : (r.attending ? "Coming" : "Can't make it"), r && r.attending ? r.adults : "", r && r.attending ? r.kids : "",
+      ...GEV.map(e => !g.events.includes(e) ? "—" : (r && r.attending && r.events.includes(e) ? "Coming" : (r ? "No" : ""))),
+      r ? r.note || "" : "", r ? new Date(r.at * 1000).toLocaleString() : "", r ? (r.by && r.by !== "guest" ? (r.by === "couple" ? "You" : r.by) : "Guest") : "", gLink(g)]; })];
+  const wb = XLSX.utils.book_new();
+  const ws1 = XLSX.utils.aoa_to_sheet(list); ws1["!cols"] = [30,20,16,24,12,16,11,13,11,16,34].map(w => ({wch: w}));
+  const ws2 = XLSX.utils.aoa_to_sheet(replies); ws2["!cols"] = [30,14,16,14,10,10,12,16,11,13,11,16,30,20,10,44].map(w => ({wch: w}));
+  XLSX.utils.book_append_sheet(wb, ws1, "Guest List"); XLSX.utils.book_append_sheet(wb, ws2, "Replies");
+  const arch = GUESTS.filter(g => g.archived);
+  if (arch.length){ const ws3 = XLSX.utils.aoa_to_sheet([head, ...arch.map(g => [g.name, g.side, g.group, g.phone, ...GEV.map(e => g.events.includes(e) ? "Y" : "N"), g.notes])]); ws3["!cols"] = ws1["!cols"]; XLSX.utils.book_append_sheet(wb, ws3, "Archived"); }
+  XLSX.writeFile(wb, "Sandeep-Akhila-Guest-List-" + today() + ".xlsx");
+}
+
+/* add / edit a family */
+function replyText(r){
+  if (!r) return "No reply yet.";
+  const when = gDate(r.at) + (byName(r) ? " (recorded by " + byName(r) + ")" : "");
+  return (r.attending ? "Coming: " + people(r.adults, r.kids) + " for " + r.events.map(e => GSHORT[e]).join(", ") : "Can't make it") + " · " + when;
+}
+function openGuest(g0){
+  let g = g0 || null;
+  const opt = (list, v) => `<option value="">—</option>` + list.map(o => `<option ${o === v ? "selected" : ""}>${o}</option>`).join("");
+  openModal(`<div class="gl"><h3 id="mTitle">${g ? "Edit " + esc(g.name) : "Add a family"}</h3>
+    <form id="gm-form" novalidate><div class="fgrid">
+      <div class="field full"><label for="gm-name">Invite name (how they're greeted)</label><input id="gm-name" maxlength="120" placeholder="e.g. Ravi Kumar family" value="${esc(g ? g.name : "")}"></div>
+      <div class="field"><label for="gm-side">Side</label><select id="gm-side">${opt(GSIDES, g && g.side)}</select></div>
+      <div class="field"><label for="gm-group">Group</label><select id="gm-group">${opt(GGROUPS, g && g.group)}</select></div>
+      <div class="field full"><label for="gm-phone">WhatsApp number (optional, with country code)</label><input id="gm-phone" maxlength="30" inputmode="tel" placeholder="+91 98480 12345" value="${esc(g ? g.phone : "")}"></div>
+      <div class="field full"><label>Invited to</label><div class="chips" id="gm-events">${GEV.map(e => `<label><input type="checkbox" value="${e}" ${(g ? g.events.includes(e) : e === "wedding") ? "checked" : ""}> ${GLABEL[e]}</label>`).join("")}</div></div>
+      <div class="field full"><label for="gm-notes">Notes (only you two see these)</label><textarea id="gm-notes" maxlength="500">${esc(g ? g.notes : "")}</textarea></div>
+    </div>
+    <div class="sect" id="gm-inv" hidden><div class="row"><div><h4>Invitation</h4><div class="g-meta" id="gm-inv-now"></div></div><button class="btn small" type="button" id="gm-inv-btn"></button></div></div>
+    <div class="sect" id="gm-reply" ${g ? "" : "hidden"}>
+      <div class="row"><div><h4>Reply</h4><div class="g-meta" id="gm-reply-now"></div></div>
+        <div class="grp" style="display:flex;gap:8px"><button class="btn small" type="button" id="gr-open">Record a reply</button><button class="btn small danger" type="button" id="gr-clear">Clear reply</button></div></div>
+      <div id="gr-form" hidden>
+        <div class="field"><label>Are they coming?</label><div class="chips"><label><input type="radio" name="gr-att" id="gr-yes" checked> Coming</label><label><input type="radio" name="gr-att" id="gr-no"> Can't make it</label></div></div>
+        <div class="fgrid" id="gr-counts"><div class="field"><label for="gr-adults">Adults coming</label><input id="gr-adults" type="number" min="0" max="30" inputmode="numeric"></div>
+          <div class="field"><label for="gr-kids">Children coming</label><input id="gr-kids" type="number" min="0" max="30" inputmode="numeric"></div></div>
+        <div class="field" id="gr-evwrap"><label>Coming to</label><div class="chips" id="gr-events"></div></div>
+        <div class="field"><label for="gr-note">Their message (optional)</label><input id="gr-note" maxlength="500" placeholder="e.g. Replied by phone"></div>
+        <div class="foot" style="margin-top:12px;justify-content:flex-end"><button class="btn small primary" type="button" id="gr-save">Save reply</button></div>
+      </div>
+    </div>
+    <p class="msg" id="gm-msg" hidden></p>
+    <div class="foot"><div class="grp">${g ? `<button class="btn" type="button" id="gm-arch">${g.archived ? "Unarchive" : "Archive"}</button><button class="btn danger" type="button" id="gm-del">Delete</button>` : ""}</div>
+      <div class="grp"><button class="btn" type="button" id="gm-cancel">Cancel</button><button class="btn primary" type="submit" id="gm-save">Save family</button></div></div>
+    </form></div>`);
+  const msg = t => { $("gm-msg").textContent = t || ""; $("gm-msg").hidden = !t; };
+  const sync = () => {
+    if (!g) return;
+    $("gm-reply-now").textContent = replyText(g.rsvp); $("gr-clear").hidden = !g.rsvp;
+    $("gm-inv").hidden = !!g.rsvp;
+    $("gm-inv-now").textContent = g.sent ? "Sent " + gDate(g.sentAt) + " · awaiting their reply" : "Not sent yet";
+    $("gm-inv-btn").textContent = g.sent ? "Mark as not sent" : "Mark as sent";
+  };
+  sync();
+  $("gm-cancel").onclick = closeModal;
+  $("gm-form").onsubmit = async e => {
+    e.preventDefault(); msg("");
+    const body = {name: $("gm-name").value.trim(), side: $("gm-side").value, group: $("gm-group").value, phone: $("gm-phone").value.trim(), notes: $("gm-notes").value.trim(),
+      events: [...$("gm-events").querySelectorAll("input:checked")].map(i => i.value)};
+    if (g) body.token = g.token;
+    if (!body.name){ msg("Please enter the family's invite name."); $("gm-name").focus(); return; }
+    if (!body.events.length){ msg("Tick at least one function they're invited to."); return; }
+    const b = $("gm-save"); b.disabled = true;
+    try { const r = await api("/admin/guest", body); closeModal(); gMerge([r.guest]); toast(g ? "Saved " + r.guest.name : "Added " + r.guest.name + ". Their link is ready."); }
+    catch(err){ if (err.message !== "auth") msg(err.message); }
+    finally { if ($("gm-save")) $("gm-save").disabled = false; }
+  };
+  if (!g) return;
+  $("gm-arch").onclick = async () => { const r = await setArchived([g.token], !g.archived); if (r) closeModal(); };
+  $("gm-del").onclick = async () => { if (await deleteFamily(g)) closeModal(); };
+  $("gm-inv-btn").onclick = async () => { const r = await markSent([g.token], !g.sent); if (r){ g = r[0]; sync(); } };
+  const syncR = () => { const y = $("gr-yes").checked; $("gr-counts").hidden = !y; $("gr-evwrap").hidden = !y; };
+  $("gr-yes").onchange = syncR; $("gr-no").onchange = syncR;
+  $("gr-open").onclick = () => {
+    const r = g.rsvp;
+    $("gr-yes").checked = !r || r.attending; $("gr-no").checked = !!r && !r.attending;
+    $("gr-adults").value = r && r.attending ? r.adults : ""; $("gr-kids").value = r && r.attending ? r.kids : ""; $("gr-note").value = r ? r.note || "" : "";
+    $("gr-events").innerHTML = g.events.map(e => `<label><input type="checkbox" value="${e}" ${!r || !r.attending || r.events.includes(e) ? "checked" : ""}> ${GLABEL[e]}</label>`).join("");
+    syncR(); $("gr-form").hidden = false;
+  };
+  $("gr-save").onclick = async () => {
+    msg("");
+    const body = {token: g.token, attending: $("gr-yes").checked, adults: parseInt($("gr-adults").value, 10) || 0, kids: parseInt($("gr-kids").value, 10) || 0,
+      events: [...$("gr-events").querySelectorAll("input:checked")].map(i => i.value), note: $("gr-note").value.trim()};
+    try { const r = await api("/admin/rsvp", body); g = r.guest; gMerge([g]); sync(); $("gr-form").hidden = true; toast("Reply saved for " + g.name); }
+    catch(err){ if (err.message !== "auth") msg(err.message); }
+  };
+  $("gr-clear").onclick = async () => {
+    if (!confirm(`Clear ${g.name}'s reply? They'll show as awaiting a reply and can reply again from their link.`)) return;
+    try { const r = await api("/admin/rsvp", {token: g.token, clear: true}); g = r.guest; gMerge([g]); sync(); toast("Reply cleared"); }
+    catch(err){ if (err.message !== "auth") toast(err.message); }
+  };
+}
+
+/* upload the Excel guest list */
+const yes = v => ["y","yes","true","1","x","✓","✔"].includes(String(v ?? "").trim().toLowerCase());
+function parseSheet(wb){
+  const name = wb.SheetNames.find(n => /guest/i.test(n)) || wb.SheetNames[0];
+  const grid = XLSX.utils.sheet_to_json(wb.Sheets[name], {header: 1, defval: "", raw: true});
+  const hi = grid.findIndex(r => r.some(c => /invite\s*name/i.test(String(c))));
+  if (hi < 0) throw new Error("I couldn't find the 'Invite name' column. Please use the guest list template.");
+  const head = grid[hi].map(c => String(c).trim().toLowerCase());
+  const col = re => head.findIndex(h => re.test(h));
+  const map = {name: col(/invite\s*name/), side: col(/^side/), group: col(/^group/), phone: col(/whatsapp|phone/), notes: col(/^notes?/)};
+  const evCol = {haldi: col(/haldi/), pellikuthuru: col(/pellikuthuru|pellikoduku/), mehandi: col(/meh(a|e)nd/), upanayanam: col(/upanayanam/), wedding: col(/^wedding/), vratham: col(/vratham|satyanarayana/)};
+  const rows = [], warnings = [];
+  grid.slice(hi + 1).forEach((r, i) => {
+    const nm = String(r[map.name] ?? "").trim(); if (!nm || /^example\b/i.test(nm)) return;
+    const get = k => map[k] >= 0 ? r[map[k]] : "";
+    const rawSide = String(get("side")).trim();
+    const row = {name: nm, side: normSide(rawSide), group: String(get("group")).trim(), phone: String(get("phone")).trim(), notes: String(get("notes")).trim(),
+      events: GEV.filter(e => evCol[e] >= 0 && yes(r[evCol[e]]))};
+    const line = hi + 2 + i;
+    if (!row.events.length) warnings.push(`Row ${line} · ${nm}: no functions marked Y, so their invite will show no functions.`);
+    if (rawSide && !row.side) warnings.push(`Row ${line} · ${nm}: side "${rawSide}" isn't Pelli Koduku side or Pelli Koothuru side, so it will be left blank.`);
+    rows.push(row);
+  });
+  const seen = {}; rows.forEach(r => { const k = nkey(r.name); if (seen[k]) warnings.push(`"${r.name}" appears more than once. Only the first row will be used.`); seen[k] = 1; });
+  return {rows, warnings};
+}
+function openUpload(){
+  let pending = null, pendingWarn = [];
+  openModal(`<div class="gl"><h3 id="mTitle">Upload guest list</h3>
+    <p class="sub">Use the Excel template. Families are matched by their Invite name, and existing families keep their link and reply. Families choose how many adults and children are coming when they reply.</p>
+    <fieldset class="modes">
+      <label><input type="radio" name="gu-mode" value="merge" checked><b>Add and update</b><span>New families are added and existing ones updated. Everyone not in this file stays exactly as they are.</span></label>
+      <label><input type="radio" name="gu-mode" value="replace"><b>Replace the whole list</b><span>This file becomes the complete list. Families not in it move to Archived, with their replies kept, until you unarchive them.</span></label>
+    </fieldset>
+    <div id="gu-pick"><label class="gl-drop" id="gu-drop" for="gu-file"><b>Choose your .xlsx file</b><br>or drop it here</label>
+      <input type="file" id="gu-file" accept=".xlsx,.xls,.csv" hidden><p class="msg" id="gu-msg" hidden></p></div>
+    <div id="gu-preview" hidden><div class="diff" id="gu-diff"></div><div class="changes" id="gu-changes"></div><div class="warn" id="gu-warn" hidden></div></div>
+    <div class="foot" style="justify-content:flex-end"><button class="btn" type="button" id="gu-cancel">Cancel</button><button class="btn primary" type="button" id="gu-go" hidden>Update guest list</button></div></div>`);
+  const mode = () => document.querySelector('input[name="gu-mode"]:checked').value;
+  const err = t => { $("gu-msg").textContent = t; $("gu-msg").hidden = !t; };
+  document.querySelectorAll('input[name="gu-mode"]').forEach(r => r.onchange = () => { if (pending) preview(pending, pendingWarn); });
+  $("gu-cancel").onclick = closeModal;
+  const readFile = f => {
+    err("");
+    if (typeof XLSX === "undefined"){ err("The spreadsheet reader didn't load. Check your connection and reload the page."); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const {rows, warnings} = parseSheet(XLSX.read(new Uint8Array(fr.result), {type: "array"}));
+        if (!rows.length) throw new Error("I couldn't find any families in that file. Fill in the Guest List tab from row 3 down.");
+        preview(rows, warnings);
+      } catch(e){ err(e.message || "That file couldn't be read. Please upload the .xlsx template."); }
+    };
+    fr.readAsArrayBuffer(f);
+  };
+  $("gu-file").onchange = e => e.target.files[0] && readFile(e.target.files[0]);
+  const drop = $("gu-drop");
+  ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]));
+  function preview(rows, warnings){
+    const cur = {}; GUESTS.forEach(g => cur[nkey(g.name)] = g);
+    const inFile = new Set(rows.map(r => nkey(r.name)));
+    const changes = [], firstSeen = new Set(); let added = 0, updated = 0, same = 0;
+    rows.forEach(r => {
+      const k = nkey(r.name); if (firstSeen.has(k)) return; firstSeen.add(k);
+      const g = cur[k];
+      if (!g){ added++; changes.push(["New", r.name, (r.events.map(e => GSHORT[e]).join(", ") || "no functions") + (r.side ? " · " + r.side : "")]); return; }
+      if (g.archived){ changes.push(["Archived", r.name, "stays in Archived; any changed details are saved"]); return; }
+      const diffs = [];
+      if (g.events.join() !== r.events.join()) diffs.push("functions: " + (r.events.map(e => GSHORT[e]).join(", ") || "none"));
+      if ((g.side || "") !== r.side || (g.group || "") !== r.group || (g.phone || "") !== r.phone || (g.notes || "") !== r.notes) diffs.push("details");
+      if (diffs.length){ updated++; changes.push(["Updated", r.name, diffs.join(" · ")]); } else same++;
+    });
+    const notInFile = GUESTS.filter(g => !g.archived && !inFile.has(nkey(g.name)));
+    const replace = mode() === "replace";
+    if (replace) notInFile.forEach(g => changes.push(["To archive", g.name, g.rsvp ? "moves to Archived; their reply is kept" : "moves to Archived"]));
+    $("gu-diff").innerHTML = `<div><b>${added}</b><span>New families</span></div><div><b>${updated}</b><span>Updated</span></div><div><b>${same}</b><span>Unchanged</span></div>`
+      + (replace ? `<div><b>${notInFile.length}</b><span>Move to Archived</span></div>` : `<div><b>${notInFile.length}</b><span>Not in file, kept</span></div>`);
+    const color = {New: "var(--ok)", Updated: "var(--wait)", "To archive": "var(--no)", Archived: "var(--muted)"};
+    $("gu-changes").innerHTML = changes.length ? changes.map(([t, n, d]) => `<div><em style="color:${color[t]}">${t}</em><b>${esc(n)}</b> <span class="g-meta">· ${esc(d)}</span></div>`).join("") : `<div class="g-meta">Nothing changed compared with what's already on the site.</div>`;
+    $("gu-warn").hidden = !warnings.length;
+    $("gu-warn").innerHTML = warnings.length ? `<b>Check these rows</b><ul>${warnings.slice(0, 12).map(w => `<li>${esc(w)}</li>`).join("")}</ul>${warnings.length > 12 ? `<div>…and ${warnings.length - 12} more.</div>` : ""}` : "";
+    pending = rows; pendingWarn = warnings;
+    $("gu-go").textContent = replace && notInFile.length ? `Update and archive ${notInFile.length}` : "Update guest list";
+    $("gu-pick").hidden = true; $("gu-preview").hidden = false; $("gu-go").hidden = false;
+  }
+  $("gu-go").onclick = async () => {
+    const b = $("gu-go"); b.disabled = true; b.textContent = "Updating…";
+    try {
+      const r = await api("/admin/upload", {rows: pending, mode: mode()});
+      closeModal(); await loadGuests(); render();
+      toast(`Guest list updated: ${r.added} new, ${r.updated} updated` + (r.mode === "replace" ? `, ${r.archived} archived` : ""));
+    } catch(e){ if (!$("gu-go")) return; b.disabled = false; b.textContent = "Update guest list"; if (e.message !== "auth"){ err(e.message); $("gu-pick").hidden = false; } }
+  };
+}
+
+boot();
+</script>
+</body>
+</html>

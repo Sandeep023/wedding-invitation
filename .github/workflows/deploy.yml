@@ -1,0 +1,52 @@
+name: Deploy to Amplify
+
+# Every push to main uploads the site/ folder to the existing Amplify app (akhila-sandeep.com).
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets GitHub sign in to AWS with a short-lived role (no stored keys)
+  contents: read
+
+concurrency:
+  group: amplify-deploy
+  cancel-in-progress: false
+
+env:
+  APP_ID: dgg134dk6gvr8
+  BRANCH: main
+  AWS_REGION: us-east-1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::831302066286:role/wedding-invitation-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Package the site
+        run: cd site && zip -q -r -X ../site.zip .
+
+      - name: Upload to Amplify
+        run: |
+          set -euo pipefail
+          out=$(aws amplify create-deployment --app-id "$APP_ID" --branch-name "$BRANCH")
+          job=$(echo "$out" | jq -r .jobId)
+          url=$(echo "$out" | jq -r .zipUploadUrl)
+          curl -sS --fail -X PUT -T site.zip "$url"
+          aws amplify start-deployment --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$job" > /dev/null
+          for i in $(seq 1 60); do
+            status=$(aws amplify get-job --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$job" --query job.summary.status --output text)
+            echo "Deployment $job: $status"
+            [ "$status" = "SUCCEED" ] && exit 0
+            [ "$status" = "FAILED" ] || [ "$status" = "CANCELLED" ] && exit 1
+            sleep 10
+          done
+          echo "Timed out waiting for the deployment"; exit 1
